@@ -272,7 +272,16 @@
     </article>`;
   }
 
+  function paintBanner() {
+    const el = $("#banner");
+    if (!el) return;
+    const text = String(DATA.banner || "").trim();
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
   function paint() {
+    paintBanner();
     $("#grid-root").innerHTML = grid();
     $("#cards").innerHTML = SONGS.map(card).join("");
     bind();

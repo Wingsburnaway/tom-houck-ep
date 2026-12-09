@@ -45,6 +45,10 @@
 
 window.TOM_HOUCK_EP = {
 
+  /* Banner across the very top of the dashboard (after login).
+     Set to "" to hide it. */
+  banner: "Pre-production is in progress.",
+
   driveFolder: "https://drive.google.com/drive/folders/1LPrY73uKP7VnGPec14ncnVlhbGjkkgqk",
 
   drums: {
