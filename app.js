@@ -188,19 +188,23 @@
       </div></div>`;
   }
 
+  const mixOf = (s) => (s.latestMix && s.latestMix.url) || "";
+
   function miniPlayer(s) {
-    const url = s.demos && s.demos.latestUrl;
+    const mix = mixOf(s);
+    const url = mix || (s.demos && s.demos.latestUrl);
+    const label = mix ? "Latest mix" : "Latest bounce";
     if (!url) {
       return `<div class="mini none" data-mini="${esc(s.id)}">
         <button class="mp-btn" type="button" disabled aria-label="Placeholder player for ${esc(s.title)}">${ICON_PLAY}</button>
         <div class="mp-bar" role="presentation"><i></i></div>
-        <span class="mp-t">Latest bounce</span>
+        <span class="mp-t">${label}</span>
       </div>`;
     }
     return `<div class="mini" data-mini="${esc(s.id)}">
-      <button class="mp-btn" type="button" aria-label="Play latest bounce of ${esc(s.title)}" data-play="${esc(s.id)}">${ICON_PLAY}</button>
+      <button class="mp-btn" type="button" aria-label="Play ${mix ? "latest mix" : "latest bounce"} of ${esc(s.title)}" data-play="${esc(s.id)}">${ICON_PLAY}</button>
       <div class="mp-bar" role="presentation"><i></i></div>
-      <span class="mp-t">Latest bounce</span>
+      <span class="mp-t">${label}</span>
       <audio data-audio="${esc(s.id)}" src="${esc(url)}" preload="none"></audio>
     </div>`;
   }
@@ -217,7 +221,11 @@
   }
 
   function demoList(s) {
-    const versions = (s.demos && s.demos.versions) || [];
+    const base = (s.demos && s.demos.versions) || [];
+    const mix = mixOf(s);
+    const versions = mix
+      ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
+      : base;
     const items = versions.map((item) => {
       const url = demoUrl(item);
       const right = url
@@ -280,8 +288,22 @@
     el.hidden = !text;
   }
 
+  function paintUpdates() {
+    const sec = $("#updates");
+    const root = $("#updates-root");
+    if (!sec || !root) return;
+    const list = (Array.isArray(DATA.updates) ? DATA.updates : [])
+      .filter((u) => u && String(u.text || "").trim());
+    sec.hidden = !list.length;
+    root.innerHTML = list.map((u) => `<li>
+          <span class="when">${esc(u.date || "")}</span>
+          <div><p>${esc(u.text)}</p></div>
+        </li>`).join("");
+  }
+
   function paint() {
     paintBanner();
+    paintUpdates();
     $("#grid-root").innerHTML = grid();
     $("#cards").innerHTML = SONGS.map(card).join("");
     bind();

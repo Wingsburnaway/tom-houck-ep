@@ -49,6 +49,15 @@ window.TOM_HOUCK_EP = {
      Set to "" to hide it. */
   banner: "Pre-production is in progress.",
 
+  /* Dashboard "Updates" list (newest first). Each entry: date + text.
+     Leave the array empty ([]) to hide the section. */
+  updates: [
+    {
+      date: "Dec 9, 2026",
+      text: "Suno BPM set on all songs. My God is Bigger arrangement is done, and its latest pre-pro mix is up."
+    }
+  ],
+
   driveFolder: "https://drive.google.com/drive/folders/1LPrY73uKP7VnGPec14ncnVlhbGjkkgqk",
 
   drums: {
@@ -127,7 +136,7 @@ Surrounded by all of Your glory`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno"]
     },
     {
       id: "dark-horse",
@@ -192,7 +201,7 @@ Wouldn’t you rather say you knew it all along?`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno"]
     },
     {
       id: "my-god-is-bigger",
@@ -254,6 +263,12 @@ Who holds the world in his hand`,
         "Big orchestral",
         "Change main tag line to “He Reigns”"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACHdmNyGuOeEBIDdxZvbR4E/My%20God%20Is%20Bigger%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "My God Is Bigger arr2.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -263,7 +278,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno", "arrange"]
     },
     {
       id: "theme",
@@ -295,7 +310,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno"]
     },
     {
       id: "southern-star",
@@ -357,7 +372,7 @@ Through the days and nights, a shining light….`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno"]
     },
     {
       id: "say-hello",
@@ -417,7 +432,7 @@ Your future’s overdue`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit"]
+      done: ["deposit", "suno"]
     },
     {
       id: "i-wonder",
@@ -488,7 +503,7 @@ That’s what I remember`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: []
+      done: ["suno"]
     }
   ]
 };

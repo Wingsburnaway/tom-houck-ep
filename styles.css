@@ -238,6 +238,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 /* NEXT UP */
 .next-up { margin: 0 0 28px; }
+.updates[hidden] { display: none; }
+.updates .next-list p { font-size: 1rem; line-height: 1.55; }
 .done-line {
   display: flex;
   align-items: center;
