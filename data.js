@@ -146,7 +146,7 @@ Surrounded by all of Your glory`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno"]
+      done: ["deposit", "suno", "arrange"]
     },
     {
       id: "dark-horse",
