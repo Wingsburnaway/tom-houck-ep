@@ -53,6 +53,10 @@ window.TOM_HOUCK_EP = {
      Leave the array empty ([]) to hide the section. */
   updates: [
     {
+      date: "Dec 14, 2026",
+      text: "New pre-pro mix of A Taste of Forever is up."
+    },
+    {
       date: "Dec 9, 2026",
       text: "Suno BPM set on all songs. My God is Bigger arrangement is done, and its latest pre-pro mix is up."
     }
@@ -127,6 +131,12 @@ Surrounded by all of Your glory`,
         "PC is good with 2-chord",
         "Adjust interlude chords, arrangement is fine"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ABFLKYq3Z2iIVOVY7mUVeE8/A%20Taste%20of%20Forever%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "A Taste of Forever arr2.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
