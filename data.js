@@ -53,6 +53,10 @@ window.TOM_HOUCK_EP = {
      Leave the array empty ([]) to hide the section. */
   updates: [
     {
+      date: "Dec 15, 2026",
+      text: "New song added, Always Always Beautiful, with a duet demo. New pre-pro mix of Say Hello to Jesus is up."
+    },
+    {
       date: "Dec 14, 2026",
       text: "New pre-pro mix of A Taste of Forever is up."
     },
@@ -433,6 +437,12 @@ Your future’s overdue`,
         "Good for Tanner",
         "Interesting changes and vibes"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AB2F1Mk0i_wjaO-pKF7ZdJ8/Say%20Hello%20to%20Jesus%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Say Hello to Jesus arr2.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -442,7 +452,7 @@ Your future’s overdue`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno"]
+      done: ["deposit", "suno", "arrange"]
     },
     {
       id: "i-wonder",
@@ -514,6 +524,31 @@ That’s what I remember`,
         ]
       },
       done: ["suno"]
+    },
+    {
+      id: "always-always-beautiful",
+      n: 8,
+      title: "Always Always Beautiful",
+      subtitle: "Duet",
+      /* Parts and players not assigned yet. */
+      flags: {},
+      lyrics: "",
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fi/zdap4e7ibgk1bs8ysqhlv/Always-Always-Beautiful-duet.mp3?rlkey=acqmtx8zxxxaboujud43hn1x6&dl=1",
+        file: "Always-Always-Beautiful-duet.mp3"
+      },
+      demos: {
+        latestUrl: "",
+        versions: [
+          { label: "Latest bounce", url: "", note: "Not linked yet" },
+          { label: "Original demo", url: "", note: "In the Drive folder" },
+          { label: "Suno flat BPM demo", url: "", note: "In the Drive folder" },
+          { label: "All versions", url: "DRIVE", note: "" }
+        ]
+      },
+      done: []
     }
   ]
 };
