@@ -105,7 +105,6 @@ window.TOM_HOUCK_EP = {
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        eg2: true,
         leadVox: "James O’Neal or Tanner Bishop"
       },
       lyrics: `The sun is smiling, what a beautiful day
@@ -418,7 +417,6 @@ Through the days and nights, a shining light….`,
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        eg2: true,
         leadVox: "James O’Neal or Tanner Bishop"
       },
       lyrics: `You say you want someone to always love you, always care
@@ -548,8 +546,16 @@ That’s what I remember`,
       n: 8,
       title: "Always Always Beautiful",
       subtitle: "Duet",
-      /* Parts and players not assigned yet. */
-      flags: {},
+      /* Instrumentation matches Say Hello to Jesus. */
+      flags: {
+        drums: "Darius Ross",
+        bass: "Nick Matzke",
+        acoustic: "Nick Matzke",
+        rhythm: "Nick Matzke",
+        gtrEdits: true,
+        keys: "Rob Hitchcock",
+        leadVox: "James O’Neal or Tanner Bishop"
+      },
       lyrics: "",
       /* Latest mix for this song (mp3). When url is set, the card player plays it
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
