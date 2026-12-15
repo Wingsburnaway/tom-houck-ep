@@ -60,7 +60,7 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 15, 2026",
-      text: "New song added, Always Always Beautiful, with a duet demo. New pre-pro mix of Say Hello to Jesus is up. Dark Horse arrangement is done and its pre-pro mix is up. New arr2 playlist at the top of the page."
+      text: "New song added, Always Always Beautiful, with a duet demo. New pre-pro mix of Say Hello to Jesus is up. Dark Horse arrangement is done and its pre-pro mix is up. New arr2 playlist at the top of the page. My Southern Star arrangement is done, its pre-pro mix is up, and it has been added to the arr2 playlist."
     },
     {
       date: "Dec 14, 2026",
@@ -389,6 +389,12 @@ Through the days and nights, a shining light….`,
         "Country power ballad",
         "Pretty strong"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKhJJugq74yFcIOXrIMLkzA/My%20Southern%20Star%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "My Southern Star arr2.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -398,7 +404,7 @@ Through the days and nights, a shining light….`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno"]
+      done: ["deposit", "suno", "arrange"]
     },
     {
       id: "say-hello",
