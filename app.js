@@ -301,6 +301,160 @@
         </li>`).join("");
   }
 
+  /* ---------- arr2 playlist (modeled on the WBA site playlist) ----------
+     Lists every song whose latestMix.file contains "arr2", in EP song order.
+     One shared <audio> for the playlist; only one audio plays at a time
+     across the playlist and the song-card players. */
+  const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5v14L8.6 12z" fill="currentColor"/></svg>';
+  const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5v14L15.4 12z" fill="currentColor"/></svg>';
+  const PL = SONGS.filter((s) => s.latestMix && s.latestMix.url && /arr2/i.test(String(s.latestMix.file || "")));
+  let plAudio = null;
+  let plIdx = -1;
+  const plDurs = {};
+
+  const plFmt = (t) => {
+    if (!isFinite(t) || t < 0) return "–:––";
+    const m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return m + ":" + String(sec).padStart(2, "0");
+  };
+
+  function playlistMarkup() {
+    const n = PL.length;
+    const rows = PL.map((s, i) => `<li>
+          <button type="button" data-plrow="${i}" aria-current="false">
+            <span class="i">${String(s.n).padStart(2, "0")}</span>
+            <span class="t">${esc(s.title)}</span>
+            <span class="d"></span>
+          </button>
+        </li>`).join("");
+    return `<p class="kicker" id="playlist-title">Playlist</p>
+      <div class="pl" id="pl">
+        <div class="pl-deck">
+          <div class="pl-info">
+            <div class="pl-k">arr2 pre-pro mixes</div>
+            <div class="pl-title" id="pl-title">Press play to start</div>
+            <div class="pl-sub" id="pl-sub">${n} track${n === 1 ? "" : "s"} · in EP order</div>
+          </div>
+          <div class="pl-ctrls">
+            <button type="button" class="pl-b" data-pl="prev" aria-label="Previous track">${ICON_PREV}</button>
+            <button type="button" class="pl-b big" id="pl-toggle" data-pl="toggle" aria-label="Play">${ICON_PLAY}</button>
+            <button type="button" class="pl-b" data-pl="next" aria-label="Next track">${ICON_NEXT}</button>
+          </div>
+        </div>
+        <div class="pl-seek">
+          <span id="pl-cur">0:00</span>
+          <input type="range" id="pl-range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <span id="pl-dur">–:––</span>
+        </div>
+        <ol class="pl-list">${rows}</ol>
+      </div>`;
+  }
+
+  function plSync() {
+    const pl = $("#pl");
+    if (!pl || !plAudio) return;
+    const playing = plIdx >= 0 && !plAudio.paused && !plAudio.ended;
+    const d = plAudio.duration, t = plAudio.currentTime;
+    const frac = plIdx >= 0 && isFinite(d) && d > 0 ? t / d : 0;
+    const s = plIdx >= 0 ? PL[plIdx] : null;
+    if (s && isFinite(d)) plDurs[s.id] = d;
+    pl.classList.toggle("playing", playing);
+    $("#pl-title").textContent = s ? s.title : "Press play to start";
+    $("#pl-sub").textContent = s
+      ? `Track ${plIdx + 1} of ${PL.length} · ${s.latestMix.file || "arr2"}`
+      : `${PL.length} track${PL.length === 1 ? "" : "s"} · in EP order`;
+    const tg = $("#pl-toggle");
+    tg.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    tg.setAttribute("aria-label", playing ? "Pause" : "Play");
+    $("#pl-cur").textContent = plFmt(plIdx >= 0 ? t : 0);
+    $("#pl-dur").textContent = plIdx >= 0 ? plFmt(d) : "–:––";
+    const r = $("#pl-range");
+    if (r && document.activeElement !== r) {
+      r.value = Math.round(frac * 1000);
+      r.style.setProperty("--p", (frac * 100).toFixed(2) + "%");
+    }
+    $$("#pl [data-plrow]").forEach((row) => {
+      const i = Number(row.dataset.plrow);
+      const on = i === plIdx;
+      row.classList.toggle("on", on);
+      row.setAttribute("aria-current", on ? "true" : "false");
+      const dd = row.querySelector(".d");
+      if (dd) dd.innerHTML = on && playing
+        ? '<span class="eq" aria-label="Playing"><i></i><i></i><i></i></span>'
+        : (plDurs[PL[i].id] ? plFmt(plDurs[PL[i].id]) : "");
+    });
+  }
+
+  function plPauseCards() {
+    $$("audio").forEach((a) => { if (!a.paused) a.pause(); });
+  }
+
+  function plPlay(i, fromStart) {
+    if (!PL.length || !plAudio) return;
+    i = (i + PL.length) % PL.length;
+    if (plIdx !== i) {
+      plIdx = i;
+      plAudio.src = PL[i].latestMix.url;
+      plAudio.currentTime = 0;
+    } else if (fromStart) {
+      plAudio.currentTime = 0;
+    }
+    plPauseCards();
+    const pr = plAudio.play();
+    if (pr && pr.catch) pr.catch(() => plSync());
+    plSync();
+  }
+
+  function plToggle() {
+    if (!plAudio) return;
+    if (plIdx >= 0 && !plAudio.paused) { plAudio.pause(); return; }
+    plPlay(plIdx < 0 ? 0 : plIdx);
+  }
+
+  function plStep(dir) {
+    if (!PL.length) return;
+    if (dir < 0 && plIdx >= 0 && plAudio.currentTime > 3) { plAudio.currentTime = 0; plSync(); return; }
+    const i = plIdx < 0 ? (dir < 0 ? PL.length - 1 : 0) : plIdx + dir;
+    plPlay(i, true);
+  }
+
+  function setupPlaylist() {
+    const sec = $("#playlist");
+    if (!sec) return;
+    if (!PL.length) { sec.hidden = true; return; }
+    sec.innerHTML = playlistMarkup();
+    sec.hidden = false;
+    plAudio = new Audio();
+    plAudio.preload = "none";
+    ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "emptied"].forEach((ev) => plAudio.addEventListener(ev, plSync));
+    plAudio.addEventListener("play", plPauseCards);
+    plAudio.addEventListener("ended", () => {
+      plPlay(plIdx + 1, true);
+    });
+    sec.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pl]");
+      if (b) {
+        if (b.dataset.pl === "toggle") plToggle();
+        else if (b.dataset.pl === "next") plStep(1);
+        else if (b.dataset.pl === "prev") plStep(-1);
+        return;
+      }
+      const row = e.target.closest("[data-plrow]");
+      if (row) {
+        const i = Number(row.dataset.plrow);
+        if (i === plIdx && !plAudio.paused) plAudio.pause();
+        else plPlay(i);
+      }
+    });
+    const r = $("#pl-range");
+    r.addEventListener("input", () => {
+      if (plIdx < 0 || !isFinite(plAudio.duration)) return;
+      plAudio.currentTime = (Number(r.value) / 1000) * plAudio.duration;
+      r.style.setProperty("--p", (Number(r.value) / 10).toFixed(2) + "%");
+    });
+    plSync();
+  }
+
   function paint() {
     paintBanner();
     paintUpdates();
@@ -343,6 +497,7 @@
       btn.addEventListener("click", () => {
         if (audio.paused) {
           $$("audio").forEach((a) => { if (a !== audio) { a.pause(); } });
+          if (plAudio && !plAudio.paused) plAudio.pause();
           audio.play();
         } else {
           audio.pause();
@@ -424,6 +579,7 @@
   }
 
   if (gate()) paint();
+  setupPlaylist();
 
   if (params.get("shot") === "card" || params.get("shot") === "lyrics" || params.get("shot") === "notes") {
     document.body.classList.add("card-shot");

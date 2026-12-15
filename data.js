@@ -18,6 +18,12 @@
                       omit to hide the Rob’s notes block. The Notes section
                       is omitted entirely when both are empty.
 
+   Playlist:
+     The arr2 playlist near the top lists every song whose latestMix.file
+     contains "arr2", in EP song order. New arr2 latestMix uploads appear
+     there automatically. Other latestMix files (such as the duet demo)
+     stay on their song card only.
+
    Demo links:
      song.demos.latestUrl  — audio file for the on-card player (mp3, wav, etc.)
      song.demos.versions   — download / link list. If "url" is set, the label
@@ -54,7 +60,7 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 15, 2026",
-      text: "New song added, Always Always Beautiful, with a duet demo. New pre-pro mix of Say Hello to Jesus is up."
+      text: "New song added, Always Always Beautiful, with a duet demo. New pre-pro mix of Say Hello to Jesus is up. Dark Horse arrangement is done and its pre-pro mix is up. New arr2 playlist at the top of the page."
     },
     {
       date: "Dec 14, 2026",
@@ -206,6 +212,12 @@ Wouldn’t you rather say you knew it all along?`,
         "Review lyrics, make less wordy in chorus",
         "Figure out ending"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACxlwnopN6afFLoEPW_OHOk/The%20Dark%20Horse%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "The Dark Horse arr2.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -215,7 +227,7 @@ Wouldn’t you rather say you knew it all along?`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno"]
+      done: ["deposit", "suno", "arrange"]
     },
     {
       id: "my-god-is-bigger",
