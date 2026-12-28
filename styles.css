@@ -1327,3 +1327,17 @@ td.song { white-space: normal; line-height: 1.5; }
   padding: 10px 0 12px;
   border-top: 1px solid rgba(70, 86, 90, 0.1);
 }
+
+/* Blacked-out days always win over confirmed/proposed styling.
+   (.cal-day.proposed:not(.confirmed) is more specific than .cal-day.blackout,
+   so these selectors repeat .blackout to outrank it.) */
+.cal-day.blackout.blackout,
+.cal-day.proposed.blackout,
+.cal-day.confirmed.blackout,
+.cal-day.confirmed.bk.blackout {
+  background-color: #1f2421;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+}
+.cal-day.blackout.blackout .cal-n { color: #F4F2ED; font-weight: 700; }

@@ -693,14 +693,14 @@ That’s what I remember`,
     blackouts: [
       { from: "2027-01-15", to: "2027-01-17", reason: "tour/travel" },
       { from: "2027-01-20", to: "2027-01-24", reason: "tour/travel" },
-      { from: "2027-01-29", to: "2027-01-30", reason: "tour/travel" },
+      { from: "2027-01-28", to: "2027-01-30", reason: "tour/travel" },
       { from: "2027-02-02", to: "2027-02-04", reason: "recording" },
       { from: "2027-02-06", to: "2027-02-07", reason: "tour/travel" },
       { from: "2027-02-26", to: "2027-02-27", reason: "tour/travel" }
     ],
     blackoutNote: {
       when: "Blacked-Out / Unavailable Dates",
-      what: "Rob unavailable: Jan 15–17, Jan 20–24, Jan 29–30, Feb 2–4, Feb 6–7, Feb 26–27."
+      what: "Rob unavailable: Jan 15–17, Jan 20–24, Jan 28–30, Feb 2–4, Feb 6–7, Feb 26–27."
     }
   },
 };
