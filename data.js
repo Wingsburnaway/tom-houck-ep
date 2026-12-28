@@ -74,7 +74,7 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 28, 2026",
-      text: "The Dark Horse Version B is up in New Demos and has been added to the playlist, right after The Dark Horse Version A."
+      text: "Version B mixes of The Dark Horse and My Southern Star are up in New Demos and have been added to the playlist, each right after its Version A."
     },
     {
       date: "Dec 28, 2026",
@@ -430,6 +430,13 @@ Through the days and nights, a shining light….`,
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKhJJugq74yFcIOXrIMLkzA/My%20Southern%20Star%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "My Southern Star arr2.mp3"
+      },
+      /* Version B (alternate mix). Shown in the playlist right after Version A
+         and in this song card's Demos list. */
+      versionB: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AB3aKOkaUTnEnLuc65FoOaU/My%20Southern%20Star%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "My Southern Star verB.mp3",
+        note: "Original piano demo-based outro – additional chords and tags"
       },
       demos: {
         latestUrl: "",
