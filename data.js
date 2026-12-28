@@ -81,7 +81,7 @@ window.TOM_HOUCK_EP = {
 
   drums: {
     player: "Darius Ross",
-    rate: "$1,000 for the day",
+    rate: "$1,000 for the whole project",
     studio: "Stormy Cooper Media",
     city: "Houston",
     date: "Mon, Jan 4, 2027 (confirmed)"
@@ -110,7 +110,7 @@ window.TOM_HOUCK_EP = {
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        leadVox: "James O’Neal or Tanner Bishop"
+        leadVox: "Tanner Bishop"
       },
       lyrics: `The sun is smiling, what a beautiful day
 Birds singing, kids out to play
@@ -174,8 +174,8 @@ Surrounded by all of Your glory`,
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        eg2: true,
-        leadVox: "James O’Neal or Tanner Bishop"
+        eg2: "Garrett Turney",
+        leadVox: "James O’Neal"
       },
       lyrics: `You gotta give me a chance
 You gotta let me try
@@ -246,9 +246,7 @@ Wouldn’t you rather say you knew it all along?`,
         gtrEdits: true,
         keys: "Rob Hitchcock",
         orch: "Dave Hitchcock",
-        fiddle: true,
-        eg2: true,
-        leadVox: "James O’Neal or Tanner Bishop",
+        leadVox: "Tanner Bishop",
         bgVox: "If needed"
       },
       lyrics: `Standing at the foot of the mountain
@@ -319,7 +317,6 @@ Who holds the world in his hand`,
       flags: {
         keys: "Rob Hitchcock",
         orch: "Dave Hitchcock",
-        fiddle: true
       },
       lyrics: "",
       tomNotes: [
@@ -359,8 +356,8 @@ Who holds the world in his hand`,
         acoustic: "Nick Matzke",
         rhythm: "Nick Matzke",
         gtrEdits: true,
-        keys: "Rob Hitchcock",
-        leadVox: "James O’Neal or Tanner Bishop",
+        keys: "Tom Houck",
+        leadVox: "James O’Neal",
         bgVox: "If needed"
       },
       lyrics: `When storm clouds covered the sun
@@ -428,7 +425,7 @@ Through the days and nights, a shining light….`,
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        leadVox: "James O’Neal or Tanner Bishop"
+        leadVox: "Tanner Bishop"
       },
       lyrics: `You say you want someone to always love you, always care
 You say you want someone who will always be there, don’t matter where
@@ -493,8 +490,7 @@ Your future’s overdue`,
       },
       flags: {
         keys: "Rob Hitchcock",
-        eg2: true,
-        leadVox: "James O’Neal or Tanner Bishop"
+        leadVox: "TBD (James O’Neal or Tanner Bishop)"
       },
       lyrics: `A conversation goes nowhere fast
 It never used to be this way, you always had so much to say
@@ -565,7 +561,7 @@ That’s what I remember`,
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Rob Hitchcock",
-        leadVox: "James O’Neal or Tanner Bishop"
+        leadVox: "James O’Neal"
       },
       lyrics: "",
       /* Latest mix for this song (mp3). When url is set, the card player plays it
@@ -586,5 +582,83 @@ That’s what I remember`,
       },
       done: ["suno", "arrange"]
     }
-  ]
+  ],
+
+  /* ---------------------------------------------------------------------------
+     Financials (bottom of the dashboard, before the footer).
+     Amounts are plain numbers in dollars; the page formats them as $1,000.
+     A null amount shows as "—". "note" adds a short label after the amount,
+     e.g. "(Tanner)". Leave financials out to hide the section.
+     --------------------------------------------------------------------------- */
+  financials: {
+    perSong: {
+      title: "Per-Song Costs",
+      columns: ["#", "Song", "Status", "Producer", "Nick (Acou/Elec/Bass)", "Keys", "Solo", "Lead Vocal", "Mix", "Atmos", "Master", "Per-Song Total"],
+      rows: [
+        { n: 1, song: "A Taste of Forever", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
+        { n: 2, song: "The Dark Horse", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: 100, soloNote: "Garrett", lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2550 },
+        { n: 3, song: "My God is Bigger", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
+        { n: 4, song: "Theme to an Imaginary Love Story", status: "Deposit paid", producer: 1000, nick: null, keys: 200, solo: null, lead: null, mix: 350, atmos: 150, master: 50, total: 1750 },
+        { n: 5, song: "My Southern Star", status: "Deposit paid", producer: 1000, nick: 300, keys: null, keysNote: "Tom", solo: null, lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2250 },
+        { n: 6, song: "Say Hello to Jesus", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
+        { n: 7, song: "I Wonder What You’re Thinking", status: "Pending cut", producer: 1000, nick: null, keys: 200, solo: null, lead: 400, leadNote: "TBD est.", mix: 350, atmos: 150, master: 50, total: 2150 },
+        { n: 8, song: "Always Always Beautiful", status: "Added Dec 15", producer: 1000, nick: 300, keys: 200, solo: null, lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2450 }
+      ],
+      footnote: "Optional BG / duet vocals are $400/song if added (not included in base totals).",
+      subtotals: [
+        { label: "6 deposit songs (01–06)", amount: 13600 },
+        { label: "7 arranged songs (01–06 + 08)", amount: 16050 },
+        { label: "All 8 songs", amount: 18200 }
+      ]
+    },
+    projectWide: {
+      title: "Project-Wide & Session-Day Costs",
+      rows: [
+        { item: "Drums — Darius Ross", detail: "Mon, Jan 4, 2027 (whole project)", amount: 1000 },
+        { item: "Drum studio — Stormy Cooper Media", detail: "Mon, Jan 4, 2027 (full day)", amount: 800 },
+        { item: "Vocal studio — Stormy Cooper Media", detail: "2 full days @ $800/day (4 vocal sessions, 2 per vocalist; or 1 full + 2 half days)", amount: 1600 },
+        { item: "Solos & re-amping — Nick Matzke", detail: "Feb 2027 in-person day at Hendyamps", amount: 300 },
+        { item: "Hendyamps Studio (6 hrs @ $85/hr)", detail: "Feb 2027 end-of-project: Nick solos/re-amping + Tom’s piano for My Southern Star", amount: 510 },
+        { item: "Orchestration — Dave Hitchcock", detail: "2 songs: My God is Bigger, Theme", amount: 750 }
+      ],
+      subtotalLabel: "Project-Wide Subtotal",
+      subtotal: 4960,
+      note: "Fiddle and producer per diem scratched for now."
+    },
+    grandTotals: {
+      title: "Grand Totals & Payment Timing",
+      deposit: 3000,
+      cards: [
+        { label: "6 deposit-paid songs (01–06)", total: 18560, remaining: 15560 },
+        { label: "7 arranged songs (01–06 + 08)", total: 21010, remaining: 18010 },
+        { label: "All 8 songs (01–08)", total: 23160, remaining: 20160 }
+      ],
+      timing: "Producer’s fees (less the $3,000 deposit received Nov 23, 2026) are due between final edits and mixdown ($3,000 remaining on 6 songs, $4,000 on 7 songs, or $5,000 on 8 songs)."
+    }
+  },
+
+  /* ---------------------------------------------------------------------------
+     January – February 2027 Production Calendar (bottom of the dashboard).
+     months: calendar grids to draw (month is 1–12).
+     milestones: listed beside/below the grids, in order.
+       kind:  "booked" (solid), "range" (soft band), or "week" (outlined band).
+       from / to: "YYYY-MM-DD" (inclusive). For "week", the whole week
+       (Monday–Sunday) around that date is shaded.
+     Leave calendar out to hide the section.
+     --------------------------------------------------------------------------- */
+  calendar: {
+    title: "January – February 2027 Production Calendar",
+    months: [
+      { year: 2027, month: 1 },
+      { year: 2027, month: 2 }
+    ],
+    milestones: [
+      { kind: "booked", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4 (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross" },
+      { kind: "range", from: "2027-01-04", to: "2027-01-18", when: "Jan 4–18", what: "Nick Matzke tracking acoustic, electric & bass (remote)" },
+      { kind: "week", weeks: ["2027-01-11", "2027-01-18", "2027-01-25"], when: "Weeks of Jan 11, Jan 18 & Jan 25", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal)" },
+      { kind: "range", from: "2027-01-18", to: "2027-01-25", when: "Jan 18–25", what: "Keys / sampling — Rob Hitchcock" },
+      { kind: "week", weeks: ["2027-02-08"], when: "Week of Feb 8 (2nd week of Feb)", what: "Hendyamps Studio 6-hr session (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits (same week)" },
+      { kind: "week", weeks: ["2027-02-22"], when: "Week of Feb 22 (Last week of Feb)", what: "Mixing begins — Rob Hitchcock" }
+    ]
+  },
 };

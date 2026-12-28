@@ -456,11 +456,178 @@
     plSync();
   }
 
+  /* ---------- Financials + Production Calendar (bottom of the dashboard) ----------
+     Both render from data.js (DATA.financials and DATA.calendar). A section
+     stays hidden when its data is missing. */
+  const money = (v) => (v == null || v === "") ? "—" : "$" + Number(v).toLocaleString("en-US");
+
+  function finCell(amount, note) {
+    if (amount == null || amount === "") {
+      return `<td class="num muted-cell">—${note ? ` <span class="fn">(${esc(note)})</span>` : ""}</td>`;
+    }
+    return `<td class="num">${money(amount)}${note ? ` <span class="fn">(${esc(note)})</span>` : ""}</td>`;
+  }
+
+  function financialsMarkup(F) {
+    const ps = F.perSong || {};
+    const cols = ps.columns || [];
+    const head = cols.map((c, i) => `<th scope="col" class="${i <= 2 ? "txt" : "num"}">${esc(c)}</th>`).join("");
+    const rows = (ps.rows || []).map((r) => `<tr${r.status && /pending/i.test(r.status) ? ' class="pending"' : ""}>
+            <td class="txt n">${String(r.n).padStart(2, "0")}</td>
+            <td class="txt song">${esc(r.song)}</td>
+            <td class="txt st"><span class="pill">${esc(r.status || "")}</span></td>
+            ${finCell(r.producer)}${finCell(r.nick, r.nickNote)}${finCell(r.keys, r.keysNote)}${finCell(r.solo, r.soloNote)}${finCell(r.lead, r.leadNote)}${finCell(r.mix)}${finCell(r.atmos)}${finCell(r.master)}
+            <td class="num total">${money(r.total)}</td>
+          </tr>`).join("");
+    const subs = (ps.subtotals || []).map((s) => `<li><span>${esc(s.label)}</span><b>${money(s.amount)}</b></li>`).join("");
+    const table1 = ps.rows ? `<div class="fin-block">
+        <h3 class="fin-h">${esc(ps.title || "Per-Song Costs")}</h3>
+        <div class="fin-scroll" tabindex="0" role="region" aria-label="${esc(ps.title || "Per-song costs")} table">
+          <table class="fin-tbl per-song">
+            <thead><tr>${head}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">Swipe sideways to see all columns →</p>
+        <div class="fin-foot">
+          ${ps.footnote ? `<p>${esc(ps.footnote)}</p>` : ""}
+          ${subs ? `<p class="fin-subs-lab">Per-song subtotals</p><ul class="fin-subs">${subs}</ul>` : ""}
+        </div>
+      </div>` : "";
+
+    const pw = F.projectWide || {};
+    const pwRows = (pw.rows || []).map((r) => `<tr>
+            <td class="txt item">${esc(r.item)}</td>
+            <td class="txt detail">${esc(r.detail || "")}</td>
+            <td class="num">${money(r.amount)}</td>
+          </tr>`).join("");
+    const table2 = pw.rows ? `<div class="fin-block">
+        <h3 class="fin-h">${esc(pw.title || "Project-Wide & Session-Day Costs")}</h3>
+        <div class="fin-scroll" tabindex="0" role="region" aria-label="${esc(pw.title || "Project-wide costs")} table">
+          <table class="fin-tbl project-wide">
+            <thead><tr><th scope="col" class="txt">Item</th><th scope="col" class="txt">When / details</th><th scope="col" class="num">Cost</th></tr></thead>
+            <tbody>${pwRows}</tbody>
+            <tfoot><tr><th scope="row" class="txt" colspan="2">${esc(pw.subtotalLabel || "Project-Wide Subtotal")}${pw.note ? `<span class="fn-note">${esc(pw.note)}</span>` : ""}</th><td class="num">${money(pw.subtotal)}</td></tr></tfoot>
+          </table>
+        </div>
+      </div>` : "";
+
+    const gt = F.grandTotals || {};
+    const cards = (gt.cards || []).map((c) => `<div class="gt-card">
+          <p class="gt-lab">${esc(c.label)}</p>
+          <p class="gt-total">${money(c.total)}</p>
+          <p class="gt-rem"><b>${money(c.remaining)}</b> remaining after ${money(gt.deposit)} deposit</p>
+        </div>`).join("");
+    const grand = cards ? `<div class="fin-block">
+        <h3 class="fin-h">${esc(gt.title || "Grand Totals & Payment Timing")}</h3>
+        <div class="gt-cards">${cards}</div>
+        ${gt.timing ? `<div class="gt-timing"><p class="gt-timing-lab">Payment timing</p><p>${esc(gt.timing)}</p></div>` : ""}
+      </div>` : "";
+
+    return `<p class="kicker" id="financials-title">Financials</p>
+      <h2 class="sec-title">Costs and payment timing</h2>
+      ${table1}${table2}${grand}`;
+  }
+
+  function paintFinancials() {
+    const sec = $("#financials");
+    if (!sec) return;
+    const F = DATA.financials;
+    if (!F) { sec.hidden = true; return; }
+    sec.innerHTML = financialsMarkup(F);
+    sec.hidden = false;
+  }
+
+  const CAL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const CAL_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const isoDay = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const parseIso = (s) => { const [y, m, d] = String(s).split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const toIso = (dt) => isoDay(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  const addDays = (s, n) => { const dt = parseIso(s); dt.setUTCDate(dt.getUTCDate() + n); return toIso(dt); };
+
+  function calendarMarkup(C) {
+    const ms = (C.milestones || []).filter(Boolean);
+    // Map each date to the milestone indexes that mark it.
+    const marks = {};
+    const add = (day, i) => { (marks[day] = marks[day] || []).push(i); };
+    ms.forEach((m, i) => {
+      if (m.kind === "week") {
+        (m.weeks || []).forEach((w) => {
+          const start = addDays(w, -((parseIso(w).getUTCDay() + 6) % 7)); // weeks run Monday–Sunday
+          for (let k = 0; k < 7; k++) add(addDays(start, k), i);
+        });
+      } else if (m.from) {
+        let d = m.from;
+        const end = m.to || m.from;
+        let guard = 0;
+        while (d <= end && guard++ < 400) { add(d, i); d = addDays(d, 1); }
+      }
+    });
+
+    const months = (C.months || []).map((mo) => {
+      const y = mo.year, m = mo.month;
+      const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+      const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      let cells = "";
+      for (let k = 0; k < first; k++) cells += `<td class="cal-empty"></td>`;
+      for (let d = 1; d <= days; d++) {
+        const key = isoDay(y, m, d);
+        const hit = marks[key] || [];
+        const kinds = [...new Set(hit.map((i) => ms[i].kind))];
+        const cls = ["cal-day"];
+        if (kinds.includes("week")) cls.push("wk");
+        if (kinds.includes("range")) cls.push("rg");
+        if (kinds.includes("booked")) cls.push("bk");
+        const dow = (first + d - 1) % 7;
+        if (dow === 0 || dow === 6) cls.push("we");
+        const labels = hit.map((i) => ms[i].when).join("; ");
+        const dots = hit.length ? `<span class="cal-dots" aria-hidden="true">${hit.map((i) => `<i class="dot ${esc(ms[i].kind)}">${i + 1}</i>`).join("")}</span>` : "";
+        cells += `<td class="${cls.join(" ")}"${labels ? ` title="${esc(labels)}"` : ""}><span class="cal-n">${d}</span>${dots}${labels ? `<span class="sr"> — ${esc(labels)}</span>` : ""}</td>`;
+        if ((first + d) % 7 === 0 && d !== days) cells += `</tr><tr>`;
+      }
+      const tail = (first + days) % 7;
+      if (tail) for (let k = tail; k < 7; k++) cells += `<td class="cal-empty"></td>`;
+      return `<div class="cal-month">
+          <table class="cal-tbl">
+            <caption>${CAL_MONTHS[m - 1]} ${y}</caption>
+            <thead><tr>${CAL_DOW.map((w) => `<th scope="col"><abbr title="${w}">${w}</abbr></th>`).join("")}</tr></thead>
+            <tbody><tr>${cells}</tr></tbody>
+          </table>
+        </div>`;
+    }).join("");
+
+    const list = ms.map((m, i) => `<li class="${esc(m.kind)}">
+          <span class="cal-key ${esc(m.kind)}" aria-hidden="true">${i + 1}</span>
+          <div><p class="cal-when">${esc(m.when)}</p><p class="cal-what">${esc(m.what)}</p></div>
+        </li>`).join("");
+
+    return `<p class="kicker" id="calendar-title">Production calendar</p>
+      <h2 class="sec-title">${esc(C.title || "January – February 2027 Production Calendar")}</h2>
+      <div class="cal-layout">
+        <div class="cal-grids">${months}</div>
+        <div class="cal-side">
+          <h3 class="fin-h">Milestones</h3>
+          <ol class="cal-list">${list}</ol>
+        </div>
+      </div>`;
+  }
+
+  function paintCalendar() {
+    const sec = $("#calendar");
+    if (!sec) return;
+    const C = DATA.calendar;
+    if (!C) { sec.hidden = true; return; }
+    sec.innerHTML = calendarMarkup(C);
+    sec.hidden = false;
+  }
+
   function paint() {
     paintBanner();
     paintUpdates();
     $("#grid-root").innerHTML = grid();
     $("#cards").innerHTML = SONGS.map(card).join("");
+    paintFinancials();
+    paintCalendar();
     bind();
     syncGridFade();
   }
