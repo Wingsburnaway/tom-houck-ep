@@ -576,6 +576,9 @@
       while (d <= end && guard++ < 400) { black[d] = b.reason || "tour/travel"; d = addDays(d, 1); }
     });
 
+    const half = {};
+    (C.halfDays || []).forEach((h) => { if (h && h.date) half[h.date] = h; });
+
     const months = (C.months || []).map((mo) => {
       const y = mo.year, m = mo.month;
       const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
@@ -592,14 +595,17 @@
         if (hit.some((i) => ms[i].kind === "booked")) cls.push("bk");
         const isBlack = Object.prototype.hasOwnProperty.call(black, key);
         if (isBlack) cls.push("blackout");
+        const halfDay = !isBlack && Object.prototype.hasOwnProperty.call(half, key) ? half[key] : null;
+        if (halfDay) cls.push("half-pm");
         const dow = (first + d - 1) % 7;
         if (dow === 0 || dow === 6) cls.push("we");
         const labels = hit.map((i) => `${ms[i].when} (${ms[i].status === "confirmed" ? "Confirmed" : "Proposed"})`).join("; ");
-        const corner = !isBlack && statuses.includes("confirmed") && statuses.includes("proposed")
+        const corner = !isBlack && !halfDay && statuses.includes("confirmed") && statuses.includes("proposed")
           ? `<span class="cal-corner" aria-hidden="true" title="Also proposed"></span>` : "";
-        const blackTitle = isBlack ? `Rob unavailable (${black[key]})` : "";
+        const blackTitle = isBlack ? (key === "2027-01-31" ? "Rob unavailable" : `Rob unavailable (${black[key]})`) : (halfDay ? (halfDay.title || "Rob available afternoon only (half day)") : "");
+        const pmTag = halfDay ? `<span class="cal-pm" aria-hidden="true">PM</span>` : "";
         const dots = hit.length ? `<span class="cal-dots" aria-hidden="true">${hit.map((i) => `<i class="dot ${esc(ms[i].kind)}">${i + 1}</i>`).join("")}</span>` : "";
-        cells += `<td class="${cls.join(" ")}"${blackTitle || labels ? ` title="${esc(blackTitle || labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${dots}${labels || blackTitle ? `<span class="sr"> — ${esc([blackTitle, labels].filter(Boolean).join("; "))}</span>` : ""}</td>`;
+        cells += `<td class="${cls.join(" ")}"${blackTitle || labels ? ` title="${esc(blackTitle || labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${pmTag}${dots}${labels || blackTitle ? `<span class="sr"> — ${esc([blackTitle, labels].filter(Boolean).join("; "))}</span>` : ""}</td>`;
         if ((first + d) % 7 === 0 && d !== days) cells += `</tr><tr>`;
       }
       const tail = (first + days) % 7;
@@ -623,6 +629,7 @@
           <li><span class="cal-swatch proposed" aria-hidden="true"></span>Checkered = Proposed / Possible</li>
           <li><span class="cal-swatch confirmed overlap" aria-hidden="true"><i class="cal-corner"></i></span>Solid with checkered corner = Confirmed, with proposed sessions too</li>
           <li><span class="cal-swatch blackout" aria-hidden="true"></span>Blacked Out = Rob Unavailable</li>
+          <li><span class="cal-swatch half-pm" aria-hidden="true"></span>Half-Dark = Half Day (PM Only)</li>
         </ul>`;
 
     return `<p class="kicker" id="calendar-title">Production calendar</p>

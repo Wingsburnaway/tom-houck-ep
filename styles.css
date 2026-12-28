@@ -1341,3 +1341,40 @@ td.song { white-space: normal; line-height: 1.5; }
   outline: none;
 }
 .cal-day.blackout.blackout .cal-n { color: #F4F2ED; font-weight: 700; }
+
+/* CALENDAR: half days (afternoon only). Top half dark = morning unavailable,
+   bottom half light = afternoon available. Selectors outrank
+   .cal-day.proposed:not(.confirmed). */
+.cal-day.half-pm.half-pm,
+.cal-day.proposed.half-pm,
+.cal-day.confirmed.half-pm {
+  background-color: #F4F2ED;
+  background-image: linear-gradient(180deg, #1f2421 0 50%, #F4F2ED 50% 100%);
+  /* Reset the 10px tile size that .proposed:not(.confirmed) sets, or the split repeats as stripes. */
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  box-shadow: inset 0 0 0 1px rgba(31, 36, 33, 0.55);
+  outline: none;
+}
+.cal-day.half-pm.half-pm .cal-n,
+.cal-day.half-pm.half-pm.we .cal-n { color: #F4F2ED; font-weight: 700; }
+.cal-day.half-pm .cal-dots { display: none; }
+.cal-pm {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(63, 90, 74, 0.14);
+  color: #1F3328;
+  font: 700 9px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+}
+.cal-swatch.half-pm {
+  background-color: #F4F2ED;
+  background-image: linear-gradient(180deg, #1f2421 0 50%, #F4F2ED 50% 100%);
+  box-shadow: inset 0 0 0 1px rgba(31, 36, 33, 0.55);
+  outline: none;
+}
