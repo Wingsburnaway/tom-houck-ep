@@ -84,7 +84,7 @@ window.TOM_HOUCK_EP = {
     rate: "$1,000 for the day",
     studio: "Stormy Cooper Media",
     city: "Houston",
-    date: "Jan 4 or 5, 2027 (TBC)"
+    date: "Mon, Jan 4, 2027 (confirmed)"
   },
 
   /* Names shown when a stage has no per-song flag (mix / master / atmos). */
@@ -584,7 +584,7 @@ That’s what I remember`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["arrange"]
+      done: ["suno", "arrange"]
     }
   ]
 };
