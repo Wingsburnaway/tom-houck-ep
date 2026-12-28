@@ -19,9 +19,10 @@
                       is omitted entirely when both are empty.
 
    Playlist:
-     The arr2 playlist near the top lists every song whose latestMix.file
-     contains "arr2", in EP song order. New arr2 latestMix uploads appear
-     there automatically. Other latestMix files (such as the duet demo)
+     The playlist near the top lists every song whose latestMix.file is an
+     arrangement version ("arr" followed by a number, such as arr2 or arr3),
+     in EP song order. New arrangement latestMix uploads appear there
+     automatically. Other latestMix files (such as the duet demo)
      stay on their song card only.
 
    Demo links:
@@ -60,7 +61,7 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 27, 2026",
-      text: "Theme to an Imaginary Love Story arrangement is done, its pre-pro mix is up, and it has been added to the playlist."
+      text: "Theme to an Imaginary Love Story arrangement is done, its pre-pro mix is up, and it has been added to the playlist. My God is Bigger has been updated to its arr3 pre-pro mix."
     },
     {
       date: "Dec 15, 2026",
@@ -295,8 +296,8 @@ Who holds the world in his hand`,
       /* Latest mix for this song (mp3). When url is set, the card player plays it
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACHdmNyGuOeEBIDdxZvbR4E/My%20God%20Is%20Bigger%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "My God Is Bigger arr2.mp3"
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALjtHo57BSlxudFY0WhSWtc/My%20God%20Is%20Bigger%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "My God Is Bigger arr3.mp3"
       },
       demos: {
         latestUrl: "",

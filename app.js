@@ -301,13 +301,14 @@
         </li>`).join("");
   }
 
-  /* ---------- arr2 playlist (modeled on the WBA site playlist) ----------
-     Lists every song whose latestMix.file contains "arr2", in EP song order.
+  /* ---------- Arrangement playlist (modeled on the WBA site playlist) ----------
+     Lists every song whose latestMix.file is an arrangement version
+     ("arr" followed by a number, such as arr2 or arr3), in EP song order.
      One shared <audio> for the playlist; only one audio plays at a time
      across the playlist and the song-card players. */
   const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5v14L8.6 12z" fill="currentColor"/></svg>';
   const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5v14L15.4 12z" fill="currentColor"/></svg>';
-  const PL = SONGS.filter((s) => s.latestMix && s.latestMix.url && /arr2/i.test(String(s.latestMix.file || "")));
+  const PL = SONGS.filter((s) => s.latestMix && s.latestMix.url && /\barr\d+/i.test(String(s.latestMix.file || "")));
   let plAudio = null;
   let plIdx = -1;
   const plDurs = {};
@@ -331,7 +332,7 @@
       <div class="pl" id="pl">
         <div class="pl-deck">
           <div class="pl-info">
-            <div class="pl-k">arr2 pre-pro mixes</div>
+            <div class="pl-k">Latest arrangements</div>
             <div class="pl-title" id="pl-title">Press play to start</div>
             <div class="pl-sub" id="pl-sub">${n} track${n === 1 ? "" : "s"} · in EP order</div>
           </div>
@@ -361,7 +362,7 @@
     pl.classList.toggle("playing", playing);
     $("#pl-title").textContent = s ? s.title : "Press play to start";
     $("#pl-sub").textContent = s
-      ? `Track ${plIdx + 1} of ${PL.length} · ${s.latestMix.file || "arr2"}`
+      ? `Track ${plIdx + 1} of ${PL.length} · ${s.latestMix.file || "Latest mix"}`
       : `${PL.length} track${PL.length === 1 ? "" : "s"} · in EP order`;
     const tg = $("#pl-toggle");
     tg.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
