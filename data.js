@@ -590,70 +590,74 @@ That’s what I remember`,
 
   /* ---------------------------------------------------------------------------
      Financials (bottom of the dashboard, before the footer).
-     One unified "Project Budget & Financials" ledger table with four columns:
-     Line Item | Who / Details | Rate | Amount, grouped by shaded section rows.
-     Amounts are plain numbers in dollars; the page formats them as $1,000.
-     A text amount (e.g. "TBD") is shown as written.
+     One line-item payment schedule table with five columns:
+     Line Item | Who / Details | When Due | Paid | Still Due
+     Section 1 lists the confirmed 6 songs (01–06) in date order.
+     Section 2 lists each possible cut (08, 07) as optional add-on line items.
+     Amounts are plain numbers in dollars; the page formats them as $3,000.
+     A text amount (e.g. "Quote TBD") is shown as written.
      Leave financials out to hide the section.
      --------------------------------------------------------------------------- */
   financials: {
-    title: "Project Budget & Financials",
-    columns: ["Line Item", "Who / Details", "Rate", "Amount"],
-    groups: [
-      {
-        title: "Project-Wide & Session Days",
-        rows: [
-          { item: "Drums", who: "Darius Ross · Mon, Jan 4, 2027 (whole project)", rate: "Whole project", amount: 1000 },
-          { item: "Drum Studio", who: "Stormy Cooper Media · Mon, Jan 4, 2027 (full day)", rate: "$800/day", amount: 800 },
-          { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days (4 vocal sessions, 2 per vocalist; or 1 full + 2 half days)", rate: "$800/day", amount: 1600 },
-          { item: "Solos & Re-amping", who: "Nick Matzke · Feb 2027 in-person day at Hendyamps", rate: "", amount: 300 },
-          { item: "Hendyamps Studio", who: "Feb 2027 end-of-project: Nick solos/re-amping + Tom’s piano for My Southern Star", rate: "6 hrs @ $85/hr", amount: 510 },
-          { item: "Orchestration", who: "Dave Hitchcock · 2 songs: My God is Bigger, Theme", rate: "", amount: 750 }
-        ],
-        subtotal: { label: "Project-Wide Subtotal", note: "Fiddle and producer per diem scratched for now.", amount: 4960 }
-      },
-      {
-        title: "Per-Song Standard Services",
-        note: "Charged on every song: $1,000 + $350 + $150 + $50 = $1,550 per song. Amounts show 6 songs (01–06) / 7 songs (01–06 + 08) / 8 songs (01–08).",
-        columns: ["Service", "Who / Details", "Rate", "6 / 7 / 8 songs"],
-        rows: [
-          { item: "Producer Fee", who: "Rob Hitchcock · $500 of the $1,000/song is already paid on the 6 deposit songs (6 × $500 = $3,000 deposit received Nov 23, 2026), leaving $500/song remaining on those songs. $1,000/song is due for any possible cut that gets kept (no deposit received on those).", rate: "$1,000/song", amounts: [6000, 7000, 8000] },
-          { item: "Mixing", who: "Rob Hitchcock", rate: "$350/song", amounts: [2100, 2450, 2800] },
-          { item: "Dolby Atmos Mix", who: "Nick Matzke", rate: "$150/song", amounts: [900, 1050, 1200] },
-          { item: "Mastering", who: "Chris Henderson", rate: "$50/song", amounts: [300, 350, 400] }
-        ],
-        subtotal: { label: "Standard Services Subtotal", amounts: [9300, 10850, 12400] }
-      },
-      {
-        title: "Per-Song Players & Vocalists",
-        note: "Players and vocalists on each song. “Players” is their subtotal; “Song Total” adds the $1,550 standard services for that song.",
-        columns: ["Song", "Players & Vocalists", "Players", "Song Total"],
-        songs: [
-          { n: 1, song: "A Taste of Forever", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
-          { n: 2, song: "The Dark Horse", status: "Deposit Paid", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Rob keys", 200], ["Garrett Turney solo", 100]], playersTotal: 1000, total: 2550 },
-          { n: 3, song: "My God is Bigger", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
-          { n: 4, song: "Theme to an Imaginary Love Story", status: "Deposit Paid", players: [["Rob keys", 200]], playersTotal: 200, total: 1750 },
-          { n: 5, song: "My Southern Star", status: "Deposit Paid", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Tom Houck piano", 0]], playersTotal: 700, total: 2250 },
-          { n: 6, song: "Say Hello to Jesus", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
-          { n: 7, song: "I Wonder What You’re Thinking", status: "Possible Cut · No Deposit", players: [["James O’Neal vox", 400], ["Rob keys", 200]], playersTotal: 600, total: 2150 },
-          { n: 8, song: "Always Always Beautiful", status: "Possible Cut · No Deposit", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 900, total: 2450 }
-        ],
-        extraRows: [
-          { item: "BG Vox (where needed)", who: "TBD", rate: "Quote TBD", amount: "TBD" }
-        ],
-        footnote: "BG vox: TBD (quote where needed)."
-      },
-      {
-        title: "Totals & Balance Due",
-        columns: ["Total", "Songs Included", "Less Deposit", "Remaining"],
-        totals: [
-          { label: "6-Song Total", songs: "Songs 01–06 (deposit paid)", total: 18560, deposit: 3000, remaining: 15560 },
-          { label: "7-Song Total", songs: "Songs 01–06 + 08 Always Always Beautiful", total: 21010, deposit: 3000, remaining: 18010 },
-          { label: "8-Song Total", songs: "Songs 01–08 (both possible cuts kept)", total: 23160, deposit: 3000, remaining: 20160 }
-        ],
-        timing: "Producer’s fees are due between final edits and mixdown. $500 of the $1,000/song is already paid on the 6 deposit songs (6 × $500 = $3,000 deposit received Nov 23, 2026), so $500/song remains on those songs: $3,000 across the 6 deposit songs. Any possible cut that gets kept is $1,000/song, since no deposit has been received on those. Producer’s fees remaining: $3,000 on 6 songs, $4,000 on 7 songs, or $5,000 on 8 songs."
-      }
-    ]
+    title: "Payment Schedule & Financials",
+    columns: ["Line Item", "Who / Details", "When Due", "Paid", "Still Due"],
+    confirmed: {
+      title: "Confirmed 6 Songs (Songs 01–06 — Deposit Paid)",
+      rows: [
+        { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · 6 songs × $500 (half of $1,000/song)", when: "Paid Nov 23, 2026", paid: 3000, due: 0 },
+        { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 1000 },
+        { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
+        { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–18, 2027 (confirmed)", paid: 0, due: 1500 },
+        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 900 },
+        { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 800 },
+        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 1600 },
+        { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 1000 },
+        { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
+        { item: "Electric Guitar Solo", who: "Garrett Turney · The Dark Horse", when: "Prior to mixdown", paid: 0, due: 100 },
+        { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 300 },
+        { item: "Hendyamps Studio", who: "6 hrs @ $85/hr (Nick solos/re-amping + Tom’s piano for My Southern Star)", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 510 },
+        { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · 6 songs × $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 3000 },
+        { item: "Mixing", who: "Rob Hitchcock · 6 songs × $350", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 2100 },
+        { item: "Dolby Atmos Mix", who: "Nick Matzke · 6 songs × $150", when: "Post-mix / mastering", paid: 0, due: 900 },
+        { item: "Mastering", who: "Chris Henderson · 6 songs × $50", when: "Final delivery", paid: 0, due: 300 },
+        { item: "Background Vocals (where needed)", who: "TBD", when: "TBD", paid: 0, due: "Quote TBD" }
+      ],
+      total: { label: "Confirmed 6-Song Total", paid: 3000, due: 15560, total: 18560 }
+    },
+    possibleCuts: {
+      title: "Possible Cuts — Optional Add-Ons (No Deposit Received · Only If Kept)",
+      badge: "Possible Cut · No Deposit",
+      groups: [
+        {
+          title: "If 08 Always Always Beautiful is kept",
+          rows: [
+            { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
+            { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke", when: "Jan 5–18, 2027 (confirmed)", paid: 0, due: 300 },
+            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 400 },
+            { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 200 },
+            { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
+            { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
+            { item: "Dolby Atmos Mix", who: "Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
+            { item: "Mastering", who: "Chris Henderson", when: "Final delivery", paid: 0, due: 50 }
+          ],
+          subtotal: { label: "Subtotal if 08 is kept", paid: 0, due: 2450, note: "Brings balance due to $18,010 · total $21,010" }
+        },
+        {
+          title: "If 07 I Wonder What You’re Thinking is kept",
+          rows: [
+            { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
+            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 400 },
+            { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 200 },
+            { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
+            { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
+            { item: "Dolby Atmos Mix", who: "Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
+            { item: "Mastering", who: "Chris Henderson", when: "Final delivery", paid: 0, due: 50 }
+          ],
+          subtotal: { label: "Subtotal if 07 is kept", paid: 0, due: 2150, note: "Brings balance due to $17,710 · total $20,710" }
+        }
+      ],
+      both: { label: "If Both Possible Cuts (07 & 08) Are Kept", paid: 0, due: 4600, note: "Brings balance due to $20,160 · total $23,160" }
+    }
   },
 
   /* ---------------------------------------------------------------------------

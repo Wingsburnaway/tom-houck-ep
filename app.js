@@ -462,63 +462,69 @@
   const money = (v) => (v == null || v === "") ? "—" : "$" + Number(v).toLocaleString("en-US");
 
   const finAmt = (v) => (typeof v === "string") ? esc(v) : money(v);
-  const finAmts = (arr) => (arr || []).map((v) => money(v)).join(" / ");
-  const statusPill = (s) => s ? ` <span class="pill${/possible cut/i.test(s) ? " cut" : ""}">${esc(s)}</span>` : "";
+  const plusDue = (v) => (typeof v === "string") ? esc(v) : "+" + money(v);
 
-  function ledgerGroupHead(g, cols) {
-    const c = g.columns || cols;
-    return `<tr class="lg-group"><th scope="rowgroup" colspan="4">${esc(g.title)}${g.note ? `<span class="lg-group-note">${esc(g.note)}</span>` : ""}</th></tr>
-          <tr class="lg-cols"><th scope="col" class="txt">${esc(c[0])}</th><th scope="col" class="txt">${esc(c[1])}</th><th scope="col" class="num">${esc(c[2])}</th><th scope="col" class="num">${esc(c[3])}</th></tr>`;
+  function payRow(r, opts = {}) {
+    const due = opts.plus ? plusDue(r.due) : finAmt(r.due);
+    return `<tr class="ps-row${opts.cls ? " " + opts.cls : ""}">
+            <th scope="row" class="txt item">${esc(r.item)}</th>
+            <td class="txt detail">${esc(r.who || "")}</td>
+            <td class="txt when" data-label="When Due">${esc(r.when || "")}</td>
+            <td class="num paid${r.paid ? " has" : ""}" data-label="Paid">${money(r.paid)}</td>
+            <td class="num due" data-label="Still Due">${due}</td>
+          </tr>`;
   }
 
   function financialsMarkup(F) {
-    const cols = F.columns || ["Line Item", "Who / Details", "Rate", "Amount"];
-    const body = (F.groups || []).map((g) => {
-      let rows = "";
-      if (g.songs) {
-        rows = g.songs.map((s) => `<tr class="lg-song${/possible cut/i.test(s.status || "") ? " cut" : ""}">
-            <th scope="row" class="txt item"><span class="lg-n">${String(s.n).padStart(2, "0")}</span> ${esc(s.song)}${statusPill(s.status)}</th>
-            <td class="txt detail" data-label="${esc((g.columns || cols)[1])}">${(s.players || []).map(([who, amt]) => `${esc(who)} <span class="fn">(${money(amt)})</span>`).join(" · ")}</td>
-            <td class="num" data-label="${esc((g.columns || cols)[2])}">${money(s.playersTotal)}</td>
-            <td class="num total" data-label="${esc((g.columns || cols)[3])}">${money(s.total)}</td>
-          </tr>`).join("");
-        rows += (g.extraRows || []).map((r) => `<tr>
-            <th scope="row" class="txt item">${esc(r.item)}</th>
-            <td class="txt detail" data-label="Who / Details">${esc(r.who || "")}</td>
-            <td class="num" data-label="Rate">${finAmt(r.rate)}</td>
-            <td class="num" data-label="Amount">${finAmt(r.amount)}</td>
-          </tr>`).join("");
-      } else if (g.totals) {
-        const c = g.columns || cols;
-        rows = g.totals.map((r) => `<tr class="lg-total">
-            <th scope="row" class="txt item">${esc(r.label)}<span class="lg-total-amt">${money(r.total)}</span></th>
-            <td class="txt detail" data-label="${esc(c[1])}">${esc(r.songs)}</td>
-            <td class="num" data-label="${esc(c[2])}">−${money(r.deposit)}</td>
-            <td class="num total" data-label="${esc(c[3])}">${money(r.remaining)}</td>
-          </tr>`).join("");
-      } else {
-        const c = g.columns || cols;
-        rows = (g.rows || []).map((r) => `<tr>
-            <th scope="row" class="txt item">${esc(r.item)}</th>
-            <td class="txt detail" data-label="${esc(c[1])}">${esc(r.who || "")}</td>
-            <td class="num" data-label="${esc(c[2])}">${r.rate ? esc(r.rate) : ""}</td>
-            <td class="num total" data-label="${esc(c[3])}">${r.amounts ? finAmts(r.amounts) : finAmt(r.amount)}</td>
-          </tr>`).join("");
+    const cols = F.columns || ["Line Item", "Who / Details", "When Due", "Paid", "Still Due"];
+    const colHead = (cls) => `<tr class="ps-cols ${cls}"><th scope="col" class="txt">${esc(cols[0])}</th><th scope="col" class="txt">${esc(cols[1])}</th><th scope="col" class="txt">${esc(cols[2])}</th><th scope="col" class="num">${esc(cols[3])}</th><th scope="col" class="num">${esc(cols[4])}</th></tr>`;
+    let body = "";
+
+    const C = F.confirmed;
+    if (C) {
+      const tt = C.total || {};
+      body += `<tr class="ps-sec confirmed"><th scope="rowgroup" colspan="5">${esc(C.title)}</th></tr>`
+        + colHead("confirmed")
+        + (C.rows || []).map((r) => payRow(r)).join("")
+        + `<tr class="ps-total">
+            <th scope="row" class="txt" colspan="2">${esc(tt.label || "Confirmed 6-Song Total")}<span class="ps-total-note">Total ${money(tt.total)}</span></th>
+            <td class="txt when"></td>
+            <td class="num paid has" data-label="Paid">${money(tt.paid)}</td>
+            <td class="num due" data-label="Still Due">${money(tt.due)}</td>
+          </tr>`;
+    }
+
+    const P = F.possibleCuts;
+    if (P) {
+      body += `<tr class="ps-sec cuts"><th scope="rowgroup" colspan="5">${esc(P.title)}${P.badge ? ` <span class="pill cut">${esc(P.badge)}</span>` : ""}</th></tr>`
+        + colHead("cuts");
+      (P.groups || []).forEach((g) => {
+        body += `<tr class="ps-sub"><th scope="rowgroup" colspan="5">${esc(g.title)}${P.badge ? ` <span class="pill cut">${esc(P.badge)}</span>` : ""}</th></tr>`
+          + (g.rows || []).map((r) => payRow(r, { cls: "cut", plus: true })).join("");
+        const s = g.subtotal || {};
+        body += `<tr class="ps-subtotal cut">
+            <th scope="row" class="txt" colspan="2">${esc(s.label || "Subtotal if kept")}${s.note ? `<span class="ps-total-note">${esc(s.note)}</span>` : ""}</th>
+            <td class="txt when"></td>
+            <td class="num paid" data-label="Paid">${money(s.paid)}</td>
+            <td class="num due" data-label="Still Due">${plusDue(s.due)}</td>
+          </tr>`;
+      });
+      if (P.both) {
+        const s = P.both;
+        body += `<tr class="ps-both cut">
+            <th scope="row" class="txt" colspan="2">${esc(s.label)}${s.note ? `<span class="ps-total-note">${esc(s.note)}</span>` : ""}</th>
+            <td class="txt when"></td>
+            <td class="num paid" data-label="Paid">${money(s.paid)}</td>
+            <td class="num due" data-label="Still Due">${plusDue(s.due)}</td>
+          </tr>`;
       }
-      let sub = "";
-      if (g.subtotal) {
-        const s = g.subtotal;
-        sub = `<tr class="lg-sub"><th scope="row" class="txt" colspan="2">${esc(s.label)}${s.note ? `<span class="fn-note">${esc(s.note)}</span>` : ""}</th><td class="num"></td><td class="num">${s.amounts ? finAmts(s.amounts) : money(s.amount)}</td></tr>`;
-      }
-      const foot = g.footnote ? `<tr class="lg-note"><td colspan="4">${esc(g.footnote)}</td></tr>` : "";
-      const timing = g.timing ? `<tr class="lg-note lg-timing"><td colspan="4"><span class="gt-timing-lab">Payment timing</span>${esc(g.timing)}</td></tr>` : "";
-      return ledgerGroupHead(g, cols) + rows + sub + foot + timing;
-    }).join("");
+    }
+
     return `<p class="kicker" id="financials-title">Financials</p>
-      <h2 class="sec-title">${esc(F.title || "Project Budget & Financials")}</h2>
+      <h2 class="sec-title">${esc(F.title || "Payment Schedule & Financials")}</h2>
       <div class="fin-block ledger-block">
-        <table class="ledger">
-          <caption class="sr">${esc(F.title || "Project Budget & Financials")}</caption>
+        <table class="ledger paysched">
+          <caption class="sr">${esc(F.title || "Payment Schedule & Financials")}</caption>
           <tbody>${body}</tbody>
         </table>
       </div>`;
