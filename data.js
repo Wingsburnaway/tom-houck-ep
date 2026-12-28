@@ -25,17 +25,20 @@
      automatically. Other latestMix files (such as the duet demo)
      stay on their song card only.
 
-     A/B versions: to add a Version B to a song, add this next to its
+     A/B/C versions: to add a Version B to a song, add this next to its
      latestMix (url and file from the NEW DEMOS folder link, dl=1):
-       versionB: { url: "https://www.dropbox.com/scl/fo/...", file: "Song arr2 Version B.mp3" }
+       versionB: { url: "https://www.dropbox.com/scl/fo/...", file: "Song verB.mp3" }
+     A Version C goes in a matching versionC: { url, file, note } entry.
+     Further alternates can go in altVersions: [{ ver: "D", url, file, note }].
      That song's current track is then labeled "Version A" in the playlist,
-     its Version B is listed right after it, and both appear in the song
-     card's Demos list. Songs without versionB keep their plain title.
+     its alternate versions are listed right after it, and all of them appear in the song
+     card's Demos list. Songs without alternates keep their plain title.
 
    Playlist notes:
      Optional per-track note shown in the playlist player under the
      "Track X of Y" line. Add note: "..." inside latestMix (the current /
-     Version A track) or inside versionB (the Version B track). Leave it
+     Version A track), inside versionB / versionC, or in an altVersions
+     entry. Leave it
      out or "" to show the placeholder dash.
 
    Demo links:
@@ -74,7 +77,7 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 28, 2026",
-      text: "Version B mixes of The Dark Horse and My Southern Star are up in New Demos and have been added to the playlist, each right after its Version A."
+      text: "Songs that need arrangement A/B's are now posted. Awaiting Tom's further notes on My God is Bigger and I Wonder What You're Thinking Version A, and his notes on these additional versions."
     },
     {
       date: "Dec 28, 2026",
@@ -503,6 +506,18 @@ Your future’s overdue`,
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AB2F1Mk0i_wjaO-pKF7ZdJ8/Say%20Hello%20to%20Jesus%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Say Hello to Jesus arr2.mp3"
       },
+      /* Alternate versions. Shown in the playlist right after Version A (B, then C)
+         and in this song card's Demos list. */
+      versionB: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/APQGMEoiBGwcUNG_fZ0mhIY/Say%20Hello%20to%20Jesus%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Say Hello to Jesus verB.mp3",
+        note: "Full Chorus 3 (no drop) – acoustic pulled back"
+      },
+      versionC: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AL696HPI_mKkS-TH_bwtDR8/Say%20Hello%20to%20Jesus%20verc.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Say Hello to Jesus verc.mp3",
+        note: "Chorus 3 with choke – acoustic pulled back"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -621,6 +636,13 @@ That’s what I remember`,
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALQodzxUhrLzFti5NWcdqDk/Always%20Always%20Beautiful%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Always Always Beautiful arr2.mp3"
+      },
+      /* Version B (alternate mix). Shown in the playlist right after Version A
+         and in this song card's Demos list. */
+      versionB: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AFKJuGWBAtuYRXbDz7gUv04/Always%20Always%20Beautiful%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Always Always Beautiful verB.mp3",
+        note: "Shorter outro"
       },
       demos: {
         latestUrl: "",

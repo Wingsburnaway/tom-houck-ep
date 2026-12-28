@@ -364,6 +364,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .pl-list .pl-ver-a { color: var(--pine); background: rgba(63, 90, 74, .10); }
 .pl-list .pl-ver-b { color: #6b5436; background: rgba(226, 203, 168, .45); }
+.pl-list .pl-ver-c { color: #4d5a6b; background: rgba(91, 110, 128, .18); }
 .pl-list li.pl-b-row [data-plrow] .t { padding-left: 14px; }
 .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
 .eq i { width: 3px; background: var(--pine-soft); animation: eq 0.9s ease-in-out infinite; }

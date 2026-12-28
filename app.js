@@ -224,8 +224,8 @@
     const base = (s.demos && s.demos.versions) || [];
     const mix = mixOf(s);
     const versions = mix && hasB(s)
-      ? [{ label: versionLabel(s, "A").replace(`${s.title} — `, ""), url: mix, linkLabel: "Open in Dropbox" },
-         { label: versionLabel(s, "B").replace(`${s.title} — `, ""), url: s.versionB.url, linkLabel: "Open in Dropbox" }, ...base]
+      ? [{ label: versionLabel(s, "A", s.latestMix.file).replace(`${s.title} — `, ""), url: mix, linkLabel: "Open in Dropbox" },
+         ...altsOf(s).map((v) => ({ label: versionLabel(s, v.ver, v.file).replace(`${s.title} — `, ""), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
       : mix
         ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
         : base;
@@ -311,25 +311,38 @@
      across the playlist and the song-card players. */
   const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5v14L8.6 12z" fill="currentColor"/></svg>';
   const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5v14L15.4 12z" fill="currentColor"/></svg>';
-  /* A/B versions: a song with a versionB entry ({ url, file, note }) in data.js
-     gets its current latestMix labeled "Version A" and its Version B listed
-     right after it. Songs without a Version B keep their plain title.
-     Each playlist track: { key, song, ver: "" | "A" | "B", url, file, label, note }.
+  /* Alternate versions: a song can have a versionB entry ({ url, file, note }),
+     a versionC entry, and/or an altVersions list ([{ ver: "D", url, file, note }])
+     in data.js. A song with any alternate gets its current latestMix labeled
+     "Version A", followed by its alternates in order (B, then C, ...).
+     Songs without alternates keep their plain title.
+     Each playlist track: { key, song, ver: "" | "A" | "B" | "C" ..., url, file, label, note }.
      note: optional per-track text shown in the playlist's NOTE section
-     (latestMix.note for the current/Version A track, versionB.note for Version B). */
+     (latestMix.note for the current/Version A track; versionB.note, versionC.note,
+     or altVersions[i].note for alternates). */
   const arrTag = (file) => { const m = String(file || "").match(/\barr\d+/i); return m ? m[0] : ""; };
-  const hasB = (s) => Boolean(s.versionB && s.versionB.url);
-  const versionLabel = (s, ver) => {
-    const tag = arrTag(ver === "B" ? s.versionB.file : (s.latestMix && s.latestMix.file));
+  const altsOf = (s) => {
+    const out = [];
+    if (s.versionB && s.versionB.url) out.push({ ver: "B", ...s.versionB });
+    if (s.versionC && s.versionC.url) out.push({ ver: "C", ...s.versionC });
+    (Array.isArray(s.altVersions) ? s.altVersions : []).forEach((v) => {
+      if (v && v.url) out.push({ ...v, ver: String(v.ver || "").toUpperCase() });
+    });
+    return out;
+  };
+  const hasB = (s) => altsOf(s).length > 0;
+  const versionLabel = (s, ver, file) => {
+    const tag = arrTag(file);
     return `${s.title} — Version ${ver}${tag ? ` (${tag})` : ""}`;
   };
   const PL = [];
   SONGS.filter((s) => s.latestMix && s.latestMix.url && /\barr\d+/i.test(String(s.latestMix.file || ""))).forEach((s) => {
-    const b = hasB(s);
+    const alts = altsOf(s);
+    const b = alts.length > 0;
     PL.push({ key: s.id + (b ? "-A" : ""), song: s, ver: b ? "A" : "", url: s.latestMix.url, file: s.latestMix.file,
-      label: b ? versionLabel(s, "A") : s.title, note: String(s.latestMix.note || "").trim() });
-    if (b) PL.push({ key: s.id + "-B", song: s, ver: "B", url: s.versionB.url, file: s.versionB.file,
-      label: versionLabel(s, "B"), note: String(s.versionB.note || "").trim() });
+      label: b ? versionLabel(s, "A", s.latestMix.file) : s.title, note: String(s.latestMix.note || "").trim() });
+    alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, url: v.url, file: v.file,
+      label: versionLabel(s, v.ver, v.file), note: String(v.note || "").trim() }));
   });
   let plAudio = null;
   let plIdx = -1;
@@ -343,9 +356,9 @@
 
   function playlistMarkup() {
     const n = PL.length;
-    const rows = PL.map((tr, i) => `<li${tr.ver === "B" ? ' class="pl-b-row"' : ""}>
+    const rows = PL.map((tr, i) => `<li${tr.ver && tr.ver !== "A" ? ' class="pl-b-row"' : ""}>
           <button type="button" data-plrow="${i}" aria-current="false">
-            <span class="i">${tr.ver === "B" ? "" : String(tr.song.n).padStart(2, "0")}</span>
+            <span class="i">${tr.ver && tr.ver !== "A" ? "" : String(tr.song.n).padStart(2, "0")}</span>
             <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
             <span class="d"></span>
           </button>
