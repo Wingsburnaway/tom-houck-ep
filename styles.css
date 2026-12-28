@@ -1306,3 +1306,24 @@ td.song { white-space: normal; line-height: 1.5; }
   .paysched td.due { align-items: flex-end; text-align: right; }
   .paysched .pill.cut { margin-left: 0; }
 }
+
+/* CALENDAR: blacked-out days (Rob unavailable) */
+.cal-day.blackout,
+.cal-swatch.blackout,
+.cal-key.blackout {
+  background-color: #1f2421;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+}
+.cal-day.blackout .cal-n,
+.cal-day.blackout.we .cal-n { color: #F4F2ED; font-weight: 700; }
+.cal-day.blackout .cal-dots { display: none; }
+.cal-key.blackout { border: 0; }
+.cal-blackout-note {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding: 10px 0 12px;
+  border-top: 1px solid rgba(70, 86, 90, 0.1);
+}

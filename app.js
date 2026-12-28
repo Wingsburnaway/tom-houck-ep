@@ -555,7 +555,10 @@
       if (m.kind === "week") {
         (m.weeks || []).forEach((w) => {
           const start = addDays(w, -((parseIso(w).getUTCDay() + 6) % 7)); // weeks run Monday–Sunday
-          for (let k = 0; k < 7; k++) add(addDays(start, k), i);
+          for (let k = 0; k < 7; k++) {
+            const day = addDays(start, k);
+            if (!(m.except || []).includes(day)) add(day, i);
+          }
         });
       } else if (m.from) {
         let d = m.from;
@@ -563,6 +566,14 @@
         let guard = 0;
         while (d <= end && guard++ < 400) { add(d, i); d = addDays(d, 1); }
       }
+    });
+
+    const black = {};
+    (C.blackouts || []).forEach((b) => {
+      let d = b.from;
+      const end = b.to || b.from;
+      let guard = 0;
+      while (d <= end && guard++ < 400) { black[d] = b.reason || "tour/travel"; d = addDays(d, 1); }
     });
 
     const months = (C.months || []).map((mo) => {
@@ -579,13 +590,16 @@
         if (statuses.includes("confirmed")) cls.push("confirmed");
         if (statuses.includes("proposed")) cls.push("proposed");
         if (hit.some((i) => ms[i].kind === "booked")) cls.push("bk");
+        const isBlack = Object.prototype.hasOwnProperty.call(black, key);
+        if (isBlack) cls.push("blackout");
         const dow = (first + d - 1) % 7;
         if (dow === 0 || dow === 6) cls.push("we");
         const labels = hit.map((i) => `${ms[i].when} (${ms[i].status === "confirmed" ? "Confirmed" : "Proposed"})`).join("; ");
-        const corner = statuses.includes("confirmed") && statuses.includes("proposed")
+        const corner = !isBlack && statuses.includes("confirmed") && statuses.includes("proposed")
           ? `<span class="cal-corner" aria-hidden="true" title="Also proposed"></span>` : "";
+        const blackTitle = isBlack ? `Rob unavailable (${black[key]})` : "";
         const dots = hit.length ? `<span class="cal-dots" aria-hidden="true">${hit.map((i) => `<i class="dot ${esc(ms[i].kind)}">${i + 1}</i>`).join("")}</span>` : "";
-        cells += `<td class="${cls.join(" ")}"${labels ? ` title="${esc(labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${dots}${labels ? `<span class="sr"> — ${esc(labels)}</span>` : ""}</td>`;
+        cells += `<td class="${cls.join(" ")}"${blackTitle || labels ? ` title="${esc(blackTitle || labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${dots}${labels || blackTitle ? `<span class="sr"> — ${esc([blackTitle, labels].filter(Boolean).join("; "))}</span>` : ""}</td>`;
         if ((first + d) % 7 === 0 && d !== days) cells += `</tr><tr>`;
       }
       const tail = (first + days) % 7;
@@ -608,6 +622,7 @@
           <li><span class="cal-swatch confirmed" aria-hidden="true"></span>Solid = Confirmed / Set</li>
           <li><span class="cal-swatch proposed" aria-hidden="true"></span>Checkered = Proposed / Possible</li>
           <li><span class="cal-swatch confirmed overlap" aria-hidden="true"><i class="cal-corner"></i></span>Solid with checkered corner = Confirmed, with proposed sessions too</li>
+          <li><span class="cal-swatch blackout" aria-hidden="true"></span>Blacked Out = Rob Unavailable</li>
         </ul>`;
 
     return `<p class="kicker" id="calendar-title">Production calendar</p>
@@ -618,6 +633,7 @@
         <div class="cal-side">
           <h3 class="fin-h">Milestones</h3>
           <ol class="cal-list">${list}</ol>
+          ${C.blackoutNote ? `<div class="cal-blackout-note"><span class="cal-key blackout" aria-hidden="true"></span><div><p class="cal-when">${esc(C.blackoutNote.when)}</p><p class="cal-what">${esc(C.blackoutNote.what)}</p></div></div>` : ""}
         </div>
       </div>`;
   }

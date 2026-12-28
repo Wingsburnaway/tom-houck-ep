@@ -608,9 +608,9 @@ That’s what I remember`,
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–18, 2027 (confirmed)", paid: 0, due: 1500 },
-        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 900 },
-        { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 800 },
-        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 1600 },
+        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 900 },
+        { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 800 },
+        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 1600 },
         { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 1000 },
         { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
         { item: "Electric Guitar Solo", who: "Garrett Turney · The Dark Horse", when: "Prior to mixdown", paid: 0, due: 100 },
@@ -633,7 +633,7 @@ That’s what I remember`,
           rows: [
             { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
             { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke", when: "Jan 5–18, 2027 (confirmed)", paid: 0, due: 300 },
-            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 400 },
+            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
             { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 200 },
             { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
             { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
@@ -646,7 +646,7 @@ That’s what I remember`,
           title: "If 07 I Wonder What You’re Thinking is kept",
           rows: [
             { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
-            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 11/18/25)", paid: 0, due: 400 },
+            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
             { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 18–25, 2027 (proposed)", paid: 0, due: 200 },
             { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
             { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
@@ -670,6 +670,8 @@ That’s what I remember`,
        (Monday–Sunday) around that date is shaded.
        A day with any confirmed milestone is drawn solid; if proposed
        milestones also fall on it, a small checkered corner marks them.
+       except: dates a "week" milestone does not mark.
+       blackouts: dates Rob is unavailable, drawn blacked out.
      Leave calendar out to hide the section.
      --------------------------------------------------------------------------- */
   calendar: {
@@ -681,10 +683,24 @@ That’s what I remember`,
     milestones: [
       { kind: "booked", status: "confirmed", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4 (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross" },
       { kind: "range", status: "confirmed", from: "2027-01-05", to: "2027-01-18", when: "Jan 5–18", what: "Nick Matzke tracking bass, acoustic & electric guitars (remote)" },
-      { kind: "week", status: "proposed", weeks: ["2027-01-11", "2027-01-18", "2027-01-25"], when: "Weeks of Jan 11, Jan 18 & Jan 25", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal)" },
+      { kind: "week", status: "proposed", weeks: ["2027-01-04", "2027-01-11", "2027-01-18"], except: ["2027-01-04"], when: "Weeks of Jan 4, Jan 11 & Jan 18", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal)" },
       { kind: "range", status: "proposed", from: "2027-01-18", to: "2027-01-25", when: "Jan 18–25", what: "Keys & sampling — Rob Hitchcock" },
       { kind: "week", status: "proposed", weeks: ["2027-02-08"], when: "Week of Feb 8 (2nd week of Feb)", what: "Hendyamps Studio 6-hr session (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits (same week)" },
       { kind: "week", status: "proposed", weeks: ["2027-02-22"], when: "Week of Feb 22 (Last week of Feb)", what: "Mixing begins — Rob Hitchcock" }
-    ]
+    ],
+    /* Dates Rob is unavailable. They are drawn blacked out, ahead of any
+       other marking on that day. reason: "tour/travel" or "recording". */
+    blackouts: [
+      { from: "2027-01-15", to: "2027-01-17", reason: "tour/travel" },
+      { from: "2027-01-20", to: "2027-01-24", reason: "tour/travel" },
+      { from: "2027-01-29", to: "2027-01-30", reason: "tour/travel" },
+      { from: "2027-02-02", to: "2027-02-04", reason: "recording" },
+      { from: "2027-02-06", to: "2027-02-07", reason: "tour/travel" },
+      { from: "2027-02-26", to: "2027-02-27", reason: "tour/travel" }
+    ],
+    blackoutNote: {
+      when: "Blacked-Out / Unavailable Dates",
+      what: "Rob unavailable: Jan 15–17, Jan 20–24, Jan 29–30, Feb 2–4, Feb 6–7, Feb 26–27."
+    }
   },
 };
