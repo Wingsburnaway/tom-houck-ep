@@ -484,13 +484,13 @@ Your future’s overdue`,
       title: "I Wonder What You’re Thinking",
       subtitle: "Synth rock",
       /* Subtle on-card / grid note. This song is in production with the others. */
-      note: "May be cut later.",
+      note: "Possible Cut · No Deposit",
       stageNotes: {
-        deposit: "Not in deposit yet — if kept, deposit amount updates."
+        deposit: "No deposit received — if kept, deposit amount updates."
       },
       flags: {
         keys: "Rob Hitchcock",
-        leadVox: "TBD (James O’Neal or Tanner Bishop)"
+        leadVox: "James O’Neal"
       },
       lyrics: `A conversation goes nowhere fast
 It never used to be this way, you always had so much to say
@@ -553,6 +553,10 @@ That’s what I remember`,
       n: 8,
       title: "Always Always Beautiful",
       subtitle: "Duet",
+      note: "Possible Cut · No Deposit",
+      stageNotes: {
+        deposit: "No deposit received — if kept, deposit amount updates."
+      },
       /* Instrumentation matches Say Hello to Jesus. */
       flags: {
         drums: "Darius Ross",
@@ -586,64 +590,82 @@ That’s what I remember`,
 
   /* ---------------------------------------------------------------------------
      Financials (bottom of the dashboard, before the footer).
+     One unified "Project Budget & Financials" ledger table with four columns:
+     Line Item | Who / Details | Rate | Amount, grouped by shaded section rows.
      Amounts are plain numbers in dollars; the page formats them as $1,000.
-     A null amount shows as "—". "note" adds a short label after the amount,
-     e.g. "(Tanner)". Leave financials out to hide the section.
+     A text amount (e.g. "TBD") is shown as written.
+     Leave financials out to hide the section.
      --------------------------------------------------------------------------- */
   financials: {
-    perSong: {
-      title: "Per-Song Costs",
-      columns: ["#", "Song", "Status", "Producer", "Nick (Acou/Elec/Bass)", "Keys", "Solo", "Lead Vocal", "Mix", "Atmos", "Master", "Per-Song Total"],
-      rows: [
-        { n: 1, song: "A Taste of Forever", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
-        { n: 2, song: "The Dark Horse", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: 100, soloNote: "Garrett", lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2550 },
-        { n: 3, song: "My God is Bigger", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
-        { n: 4, song: "Theme to an Imaginary Love Story", status: "Deposit paid", producer: 1000, nick: null, keys: 200, solo: null, lead: null, mix: 350, atmos: 150, master: 50, total: 1750 },
-        { n: 5, song: "My Southern Star", status: "Deposit paid", producer: 1000, nick: 300, keys: null, keysNote: "Tom", solo: null, lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2250 },
-        { n: 6, song: "Say Hello to Jesus", status: "Deposit paid", producer: 1000, nick: 300, keys: 200, solo: null, lead: 300, leadNote: "Tanner", mix: 350, atmos: 150, master: 50, total: 2350 },
-        { n: 7, song: "I Wonder What You’re Thinking", status: "Pending cut", producer: 1000, nick: null, keys: 200, solo: null, lead: 400, leadNote: "TBD est.", mix: 350, atmos: 150, master: 50, total: 2150 },
-        { n: 8, song: "Always Always Beautiful", status: "Added Dec 15", producer: 1000, nick: 300, keys: 200, solo: null, lead: 400, leadNote: "James", mix: 350, atmos: 150, master: 50, total: 2450 }
-      ],
-      footnote: "Optional BG / duet vocals are $400/song if added (not included in base totals).",
-      subtotals: [
-        { label: "6 deposit songs (01–06)", amount: 13600 },
-        { label: "7 arranged songs (01–06 + 08)", amount: 16050 },
-        { label: "All 8 songs", amount: 18200 }
-      ]
-    },
-    projectWide: {
-      title: "Project-Wide & Session-Day Costs",
-      rows: [
-        { item: "Drums — Darius Ross", detail: "Mon, Jan 4, 2027 (whole project)", amount: 1000 },
-        { item: "Drum studio — Stormy Cooper Media", detail: "Mon, Jan 4, 2027 (full day)", amount: 800 },
-        { item: "Vocal studio — Stormy Cooper Media", detail: "2 full days @ $800/day (4 vocal sessions, 2 per vocalist; or 1 full + 2 half days)", amount: 1600 },
-        { item: "Solos & re-amping — Nick Matzke", detail: "Feb 2027 in-person day at Hendyamps", amount: 300 },
-        { item: "Hendyamps Studio (6 hrs @ $85/hr)", detail: "Feb 2027 end-of-project: Nick solos/re-amping + Tom’s piano for My Southern Star", amount: 510 },
-        { item: "Orchestration — Dave Hitchcock", detail: "2 songs: My God is Bigger, Theme", amount: 750 }
-      ],
-      subtotalLabel: "Project-Wide Subtotal",
-      subtotal: 4960,
-      note: "Fiddle and producer per diem scratched for now."
-    },
-    grandTotals: {
-      title: "Grand Totals & Payment Timing",
-      deposit: 3000,
-      cards: [
-        { label: "6 deposit-paid songs (01–06)", total: 18560, remaining: 15560 },
-        { label: "7 arranged songs (01–06 + 08)", total: 21010, remaining: 18010 },
-        { label: "All 8 songs (01–08)", total: 23160, remaining: 20160 }
-      ],
-      timing: "Producer’s fees (less the $3,000 deposit received Nov 23, 2026) are due between final edits and mixdown ($3,000 remaining on 6 songs, $4,000 on 7 songs, or $5,000 on 8 songs)."
-    }
+    title: "Project Budget & Financials",
+    columns: ["Line Item", "Who / Details", "Rate", "Amount"],
+    groups: [
+      {
+        title: "Project-Wide & Session Days",
+        rows: [
+          { item: "Drums", who: "Darius Ross · Mon, Jan 4, 2027 (whole project)", rate: "Whole project", amount: 1000 },
+          { item: "Drum Studio", who: "Stormy Cooper Media · Mon, Jan 4, 2027 (full day)", rate: "$800/day", amount: 800 },
+          { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days (4 vocal sessions, 2 per vocalist; or 1 full + 2 half days)", rate: "$800/day", amount: 1600 },
+          { item: "Solos & Re-amping", who: "Nick Matzke · Feb 2027 in-person day at Hendyamps", rate: "", amount: 300 },
+          { item: "Hendyamps Studio", who: "Feb 2027 end-of-project: Nick solos/re-amping + Tom’s piano for My Southern Star", rate: "6 hrs @ $85/hr", amount: 510 },
+          { item: "Orchestration", who: "Dave Hitchcock · 2 songs: My God is Bigger, Theme", rate: "", amount: 750 }
+        ],
+        subtotal: { label: "Project-Wide Subtotal", note: "Fiddle and producer per diem scratched for now.", amount: 4960 }
+      },
+      {
+        title: "Per-Song Standard Services",
+        note: "Charged on every song: $1,000 + $350 + $150 + $50 = $1,550 per song. Amounts show 6 songs (01–06) / 7 songs (01–06 + 08) / 8 songs (01–08).",
+        columns: ["Service", "Who / Details", "Rate", "6 / 7 / 8 songs"],
+        rows: [
+          { item: "Producer Fee", who: "Rob Hitchcock · $500 of the $1,000/song is already paid on the 6 deposit songs (6 × $500 = $3,000 deposit received Nov 23, 2026), leaving $500/song remaining on those songs. $1,000/song is due for any possible cut that gets kept (no deposit received on those).", rate: "$1,000/song", amounts: [6000, 7000, 8000] },
+          { item: "Mixing", who: "Rob Hitchcock", rate: "$350/song", amounts: [2100, 2450, 2800] },
+          { item: "Dolby Atmos Mix", who: "Nick Matzke", rate: "$150/song", amounts: [900, 1050, 1200] },
+          { item: "Mastering", who: "Chris Henderson", rate: "$50/song", amounts: [300, 350, 400] }
+        ],
+        subtotal: { label: "Standard Services Subtotal", amounts: [9300, 10850, 12400] }
+      },
+      {
+        title: "Per-Song Players & Vocalists",
+        note: "Players and vocalists on each song. “Players” is their subtotal; “Song Total” adds the $1,550 standard services for that song.",
+        columns: ["Song", "Players & Vocalists", "Players", "Song Total"],
+        songs: [
+          { n: 1, song: "A Taste of Forever", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
+          { n: 2, song: "The Dark Horse", status: "Deposit Paid", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Rob keys", 200], ["Garrett Turney solo", 100]], playersTotal: 1000, total: 2550 },
+          { n: 3, song: "My God is Bigger", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
+          { n: 4, song: "Theme to an Imaginary Love Story", status: "Deposit Paid", players: [["Rob keys", 200]], playersTotal: 200, total: 1750 },
+          { n: 5, song: "My Southern Star", status: "Deposit Paid", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Tom Houck piano", 0]], playersTotal: 700, total: 2250 },
+          { n: 6, song: "Say Hello to Jesus", status: "Deposit Paid", players: [["Tanner Bishop vox", 300], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 800, total: 2350 },
+          { n: 7, song: "I Wonder What You’re Thinking", status: "Possible Cut · No Deposit", players: [["James O’Neal vox", 400], ["Rob keys", 200]], playersTotal: 600, total: 2150 },
+          { n: 8, song: "Always Always Beautiful", status: "Possible Cut · No Deposit", players: [["James O’Neal vox", 400], ["Nick bass/gtr", 300], ["Rob keys", 200]], playersTotal: 900, total: 2450 }
+        ],
+        extraRows: [
+          { item: "BG Vox (where needed)", who: "TBD", rate: "Quote TBD", amount: "TBD" }
+        ],
+        footnote: "BG vox: TBD (quote where needed)."
+      },
+      {
+        title: "Totals & Balance Due",
+        columns: ["Total", "Songs Included", "Less Deposit", "Remaining"],
+        totals: [
+          { label: "6-Song Total", songs: "Songs 01–06 (deposit paid)", total: 18560, deposit: 3000, remaining: 15560 },
+          { label: "7-Song Total", songs: "Songs 01–06 + 08 Always Always Beautiful", total: 21010, deposit: 3000, remaining: 18010 },
+          { label: "8-Song Total", songs: "Songs 01–08 (both possible cuts kept)", total: 23160, deposit: 3000, remaining: 20160 }
+        ],
+        timing: "Producer’s fees are due between final edits and mixdown. $500 of the $1,000/song is already paid on the 6 deposit songs (6 × $500 = $3,000 deposit received Nov 23, 2026), so $500/song remains on those songs: $3,000 across the 6 deposit songs. Any possible cut that gets kept is $1,000/song, since no deposit has been received on those. Producer’s fees remaining: $3,000 on 6 songs, $4,000 on 7 songs, or $5,000 on 8 songs."
+      }
+    ]
   },
 
   /* ---------------------------------------------------------------------------
      January – February 2027 Production Calendar (bottom of the dashboard).
      months: calendar grids to draw (month is 1–12).
      milestones: listed beside/below the grids, in order.
-       kind:  "booked" (solid), "range" (soft band), or "week" (outlined band).
+       kind:  "booked" (single day), "range" (date range), or "week" (whole weeks).
+       status: "confirmed" (solid fill) or "proposed" (checkered fill, dashed border).
        from / to: "YYYY-MM-DD" (inclusive). For "week", the whole week
        (Monday–Sunday) around that date is shaded.
+       A day with any confirmed milestone is drawn solid; if proposed
+       milestones also fall on it, a small checkered corner marks them.
      Leave calendar out to hide the section.
      --------------------------------------------------------------------------- */
   calendar: {
@@ -653,12 +675,12 @@ That’s what I remember`,
       { year: 2027, month: 2 }
     ],
     milestones: [
-      { kind: "booked", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4 (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross" },
-      { kind: "range", from: "2027-01-04", to: "2027-01-18", when: "Jan 4–18", what: "Nick Matzke tracking acoustic, electric & bass (remote)" },
-      { kind: "week", weeks: ["2027-01-11", "2027-01-18", "2027-01-25"], when: "Weeks of Jan 11, Jan 18 & Jan 25", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal)" },
-      { kind: "range", from: "2027-01-18", to: "2027-01-25", when: "Jan 18–25", what: "Keys / sampling — Rob Hitchcock" },
-      { kind: "week", weeks: ["2027-02-08"], when: "Week of Feb 8 (2nd week of Feb)", what: "Hendyamps Studio 6-hr session (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits (same week)" },
-      { kind: "week", weeks: ["2027-02-22"], when: "Week of Feb 22 (Last week of Feb)", what: "Mixing begins — Rob Hitchcock" }
+      { kind: "booked", status: "confirmed", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4 (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross" },
+      { kind: "range", status: "confirmed", from: "2027-01-05", to: "2027-01-18", when: "Jan 5–18", what: "Nick Matzke tracking bass, acoustic & electric guitars (remote)" },
+      { kind: "week", status: "proposed", weeks: ["2027-01-11", "2027-01-18", "2027-01-25"], when: "Weeks of Jan 11, Jan 18 & Jan 25", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal)" },
+      { kind: "range", status: "proposed", from: "2027-01-18", to: "2027-01-25", when: "Jan 18–25", what: "Keys & sampling — Rob Hitchcock" },
+      { kind: "week", status: "proposed", weeks: ["2027-02-08"], when: "Week of Feb 8 (2nd week of Feb)", what: "Hendyamps Studio 6-hr session (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits (same week)" },
+      { kind: "week", status: "proposed", weeks: ["2027-02-22"], when: "Week of Feb 22 (Last week of Feb)", what: "Mixing begins — Rob Hitchcock" }
     ]
   },
 };

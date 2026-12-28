@@ -461,72 +461,67 @@
      stays hidden when its data is missing. */
   const money = (v) => (v == null || v === "") ? "—" : "$" + Number(v).toLocaleString("en-US");
 
-  function finCell(amount, note) {
-    if (amount == null || amount === "") {
-      return `<td class="num muted-cell">—${note ? ` <span class="fn">(${esc(note)})</span>` : ""}</td>`;
-    }
-    return `<td class="num">${money(amount)}${note ? ` <span class="fn">(${esc(note)})</span>` : ""}</td>`;
+  const finAmt = (v) => (typeof v === "string") ? esc(v) : money(v);
+  const finAmts = (arr) => (arr || []).map((v) => money(v)).join(" / ");
+  const statusPill = (s) => s ? ` <span class="pill${/possible cut/i.test(s) ? " cut" : ""}">${esc(s)}</span>` : "";
+
+  function ledgerGroupHead(g, cols) {
+    const c = g.columns || cols;
+    return `<tr class="lg-group"><th scope="rowgroup" colspan="4">${esc(g.title)}${g.note ? `<span class="lg-group-note">${esc(g.note)}</span>` : ""}</th></tr>
+          <tr class="lg-cols"><th scope="col" class="txt">${esc(c[0])}</th><th scope="col" class="txt">${esc(c[1])}</th><th scope="col" class="num">${esc(c[2])}</th><th scope="col" class="num">${esc(c[3])}</th></tr>`;
   }
 
   function financialsMarkup(F) {
-    const ps = F.perSong || {};
-    const cols = ps.columns || [];
-    const head = cols.map((c, i) => `<th scope="col" class="${i <= 2 ? "txt" : "num"}">${esc(c)}</th>`).join("");
-    const rows = (ps.rows || []).map((r) => `<tr${r.status && /pending/i.test(r.status) ? ' class="pending"' : ""}>
-            <td class="txt n">${String(r.n).padStart(2, "0")}</td>
-            <td class="txt song">${esc(r.song)}</td>
-            <td class="txt st"><span class="pill">${esc(r.status || "")}</span></td>
-            ${finCell(r.producer)}${finCell(r.nick, r.nickNote)}${finCell(r.keys, r.keysNote)}${finCell(r.solo, r.soloNote)}${finCell(r.lead, r.leadNote)}${finCell(r.mix)}${finCell(r.atmos)}${finCell(r.master)}
-            <td class="num total">${money(r.total)}</td>
+    const cols = F.columns || ["Line Item", "Who / Details", "Rate", "Amount"];
+    const body = (F.groups || []).map((g) => {
+      let rows = "";
+      if (g.songs) {
+        rows = g.songs.map((s) => `<tr class="lg-song${/possible cut/i.test(s.status || "") ? " cut" : ""}">
+            <th scope="row" class="txt item"><span class="lg-n">${String(s.n).padStart(2, "0")}</span> ${esc(s.song)}${statusPill(s.status)}</th>
+            <td class="txt detail" data-label="${esc((g.columns || cols)[1])}">${(s.players || []).map(([who, amt]) => `${esc(who)} <span class="fn">(${money(amt)})</span>`).join(" · ")}</td>
+            <td class="num" data-label="${esc((g.columns || cols)[2])}">${money(s.playersTotal)}</td>
+            <td class="num total" data-label="${esc((g.columns || cols)[3])}">${money(s.total)}</td>
           </tr>`).join("");
-    const subs = (ps.subtotals || []).map((s) => `<li><span>${esc(s.label)}</span><b>${money(s.amount)}</b></li>`).join("");
-    const table1 = ps.rows ? `<div class="fin-block">
-        <h3 class="fin-h">${esc(ps.title || "Per-Song Costs")}</h3>
-        <div class="fin-scroll" tabindex="0" role="region" aria-label="${esc(ps.title || "Per-song costs")} table">
-          <table class="fin-tbl per-song">
-            <thead><tr>${head}</tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-        <p class="scroll-hint" aria-hidden="true">Swipe sideways to see all columns →</p>
-        <div class="fin-foot">
-          ${ps.footnote ? `<p>${esc(ps.footnote)}</p>` : ""}
-          ${subs ? `<p class="fin-subs-lab">Per-song subtotals</p><ul class="fin-subs">${subs}</ul>` : ""}
-        </div>
-      </div>` : "";
-
-    const pw = F.projectWide || {};
-    const pwRows = (pw.rows || []).map((r) => `<tr>
-            <td class="txt item">${esc(r.item)}</td>
-            <td class="txt detail">${esc(r.detail || "")}</td>
-            <td class="num">${money(r.amount)}</td>
+        rows += (g.extraRows || []).map((r) => `<tr>
+            <th scope="row" class="txt item">${esc(r.item)}</th>
+            <td class="txt detail" data-label="Who / Details">${esc(r.who || "")}</td>
+            <td class="num" data-label="Rate">${finAmt(r.rate)}</td>
+            <td class="num" data-label="Amount">${finAmt(r.amount)}</td>
           </tr>`).join("");
-    const table2 = pw.rows ? `<div class="fin-block">
-        <h3 class="fin-h">${esc(pw.title || "Project-Wide & Session-Day Costs")}</h3>
-        <div class="fin-scroll" tabindex="0" role="region" aria-label="${esc(pw.title || "Project-wide costs")} table">
-          <table class="fin-tbl project-wide">
-            <thead><tr><th scope="col" class="txt">Item</th><th scope="col" class="txt">When / details</th><th scope="col" class="num">Cost</th></tr></thead>
-            <tbody>${pwRows}</tbody>
-            <tfoot><tr><th scope="row" class="txt" colspan="2">${esc(pw.subtotalLabel || "Project-Wide Subtotal")}${pw.note ? `<span class="fn-note">${esc(pw.note)}</span>` : ""}</th><td class="num">${money(pw.subtotal)}</td></tr></tfoot>
-          </table>
-        </div>
-      </div>` : "";
-
-    const gt = F.grandTotals || {};
-    const cards = (gt.cards || []).map((c) => `<div class="gt-card">
-          <p class="gt-lab">${esc(c.label)}</p>
-          <p class="gt-total">${money(c.total)}</p>
-          <p class="gt-rem"><b>${money(c.remaining)}</b> remaining after ${money(gt.deposit)} deposit</p>
-        </div>`).join("");
-    const grand = cards ? `<div class="fin-block">
-        <h3 class="fin-h">${esc(gt.title || "Grand Totals & Payment Timing")}</h3>
-        <div class="gt-cards">${cards}</div>
-        ${gt.timing ? `<div class="gt-timing"><p class="gt-timing-lab">Payment timing</p><p>${esc(gt.timing)}</p></div>` : ""}
-      </div>` : "";
-
+      } else if (g.totals) {
+        const c = g.columns || cols;
+        rows = g.totals.map((r) => `<tr class="lg-total">
+            <th scope="row" class="txt item">${esc(r.label)}<span class="lg-total-amt">${money(r.total)}</span></th>
+            <td class="txt detail" data-label="${esc(c[1])}">${esc(r.songs)}</td>
+            <td class="num" data-label="${esc(c[2])}">−${money(r.deposit)}</td>
+            <td class="num total" data-label="${esc(c[3])}">${money(r.remaining)}</td>
+          </tr>`).join("");
+      } else {
+        const c = g.columns || cols;
+        rows = (g.rows || []).map((r) => `<tr>
+            <th scope="row" class="txt item">${esc(r.item)}</th>
+            <td class="txt detail" data-label="${esc(c[1])}">${esc(r.who || "")}</td>
+            <td class="num" data-label="${esc(c[2])}">${r.rate ? esc(r.rate) : ""}</td>
+            <td class="num total" data-label="${esc(c[3])}">${r.amounts ? finAmts(r.amounts) : finAmt(r.amount)}</td>
+          </tr>`).join("");
+      }
+      let sub = "";
+      if (g.subtotal) {
+        const s = g.subtotal;
+        sub = `<tr class="lg-sub"><th scope="row" class="txt" colspan="2">${esc(s.label)}${s.note ? `<span class="fn-note">${esc(s.note)}</span>` : ""}</th><td class="num"></td><td class="num">${s.amounts ? finAmts(s.amounts) : money(s.amount)}</td></tr>`;
+      }
+      const foot = g.footnote ? `<tr class="lg-note"><td colspan="4">${esc(g.footnote)}</td></tr>` : "";
+      const timing = g.timing ? `<tr class="lg-note lg-timing"><td colspan="4"><span class="gt-timing-lab">Payment timing</span>${esc(g.timing)}</td></tr>` : "";
+      return ledgerGroupHead(g, cols) + rows + sub + foot + timing;
+    }).join("");
     return `<p class="kicker" id="financials-title">Financials</p>
-      <h2 class="sec-title">Costs and payment timing</h2>
-      ${table1}${table2}${grand}`;
+      <h2 class="sec-title">${esc(F.title || "Project Budget & Financials")}</h2>
+      <div class="fin-block ledger-block">
+        <table class="ledger">
+          <caption class="sr">${esc(F.title || "Project Budget & Financials")}</caption>
+          <tbody>${body}</tbody>
+        </table>
+      </div>`;
   }
 
   function paintFinancials() {
@@ -573,16 +568,18 @@
       for (let d = 1; d <= days; d++) {
         const key = isoDay(y, m, d);
         const hit = marks[key] || [];
-        const kinds = [...new Set(hit.map((i) => ms[i].kind))];
+        const statuses = [...new Set(hit.map((i) => ms[i].status === "confirmed" ? "confirmed" : "proposed"))];
         const cls = ["cal-day"];
-        if (kinds.includes("week")) cls.push("wk");
-        if (kinds.includes("range")) cls.push("rg");
-        if (kinds.includes("booked")) cls.push("bk");
+        if (statuses.includes("confirmed")) cls.push("confirmed");
+        if (statuses.includes("proposed")) cls.push("proposed");
+        if (hit.some((i) => ms[i].kind === "booked")) cls.push("bk");
         const dow = (first + d - 1) % 7;
         if (dow === 0 || dow === 6) cls.push("we");
-        const labels = hit.map((i) => ms[i].when).join("; ");
+        const labels = hit.map((i) => `${ms[i].when} (${ms[i].status === "confirmed" ? "Confirmed" : "Proposed"})`).join("; ");
+        const corner = statuses.includes("confirmed") && statuses.includes("proposed")
+          ? `<span class="cal-corner" aria-hidden="true" title="Also proposed"></span>` : "";
         const dots = hit.length ? `<span class="cal-dots" aria-hidden="true">${hit.map((i) => `<i class="dot ${esc(ms[i].kind)}">${i + 1}</i>`).join("")}</span>` : "";
-        cells += `<td class="${cls.join(" ")}"${labels ? ` title="${esc(labels)}"` : ""}><span class="cal-n">${d}</span>${dots}${labels ? `<span class="sr"> — ${esc(labels)}</span>` : ""}</td>`;
+        cells += `<td class="${cls.join(" ")}"${labels ? ` title="${esc(labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${dots}${labels ? `<span class="sr"> — ${esc(labels)}</span>` : ""}</td>`;
         if ((first + d) % 7 === 0 && d !== days) cells += `</tr><tr>`;
       }
       const tail = (first + days) % 7;
@@ -596,13 +593,20 @@
         </div>`;
     }).join("");
 
-    const list = ms.map((m, i) => `<li class="${esc(m.kind)}">
-          <span class="cal-key ${esc(m.kind)}" aria-hidden="true">${i + 1}</span>
-          <div><p class="cal-when">${esc(m.when)}</p><p class="cal-what">${esc(m.what)}</p></div>
+    const statusOf = (m) => (m.status === "confirmed" ? "confirmed" : "proposed");
+    const list = ms.map((m, i) => `<li class="${esc(m.kind)} ${statusOf(m)}">
+          <span class="cal-key ${statusOf(m)}" aria-hidden="true">${i + 1}</span>
+          <div><p class="cal-when">${esc(m.when)} <span class="cal-pill ${statusOf(m)}">${statusOf(m) === "confirmed" ? "Confirmed" : "Proposed"}</span></p><p class="cal-what">${esc(m.what)}</p></div>
         </li>`).join("");
+    const legend = `<ul class="cal-legend" aria-label="Calendar legend">
+          <li><span class="cal-swatch confirmed" aria-hidden="true"></span>Solid = Confirmed / Set</li>
+          <li><span class="cal-swatch proposed" aria-hidden="true"></span>Checkered = Proposed / Possible</li>
+          <li><span class="cal-swatch confirmed overlap" aria-hidden="true"><i class="cal-corner"></i></span>Solid with checkered corner = Confirmed, with proposed sessions too</li>
+        </ul>`;
 
     return `<p class="kicker" id="calendar-title">Production calendar</p>
       <h2 class="sec-title">${esc(C.title || "January – February 2027 Production Calendar")}</h2>
+      ${legend}
       <div class="cal-layout">
         <div class="cal-grids">${months}</div>
         <div class="cal-side">
