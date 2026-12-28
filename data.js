@@ -25,6 +25,19 @@
      automatically. Other latestMix files (such as the duet demo)
      stay on their song card only.
 
+     A/B versions: to add a Version B to a song, add this next to its
+     latestMix (url and file from the NEW DEMOS folder link, dl=1):
+       versionB: { url: "https://www.dropbox.com/scl/fo/...", file: "Song arr2 Version B.mp3" }
+     That song's current track is then labeled "Version A" in the playlist,
+     its Version B is listed right after it, and both appear in the song
+     card's Demos list. Songs without versionB keep their plain title.
+
+   Playlist notes:
+     Optional per-track note shown in the playlist player under the
+     "Track X of Y" line. Add note: "..." inside latestMix (the current /
+     Version A track) or inside versionB (the Version B track). Leave it
+     out or "" to show the placeholder dash.
+
    Demo links:
      song.demos.latestUrl  — audio file for the on-card player (mp3, wav, etc.)
      song.demos.versions   — download / link list. If "url" is set, the label
@@ -59,6 +72,10 @@ window.TOM_HOUCK_EP = {
   /* Dashboard "Updates" list (newest first). Each entry: date + text.
      Leave the array empty ([]) to hide the section. */
   updates: [
+    {
+      date: "Dec 28, 2026",
+      text: "The Dark Horse Version B is up in New Demos and has been added to the playlist, right after The Dark Horse Version A."
+    },
     {
       date: "Dec 28, 2026",
       text: "I Wonder What You’re Thinking arrangement is done, its arr3 pre-pro mix is up in New Demos, and it has been added to the playlist."
@@ -224,7 +241,15 @@ Wouldn’t you rather say you knew it all along?`,
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACxlwnopN6afFLoEPW_OHOk/The%20Dark%20Horse%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "The Dark Horse arr2.mp3"
+        file: "The Dark Horse arr2.mp3",
+        note: "Longer Post-Chorus (after Chorus 3)"
+      },
+      /* Version B (alternate mix). Shown in the playlist right after Version A
+         and in this song card's Demos list. */
+      versionB: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AG7gc5gveCIT17a_C89sYAk/The%20Dark%20Horse%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "The Dark Horse verB.mp3",
+        note: "Shorter Post-Chorus (after Chorus 3)"
       },
       demos: {
         latestUrl: "",

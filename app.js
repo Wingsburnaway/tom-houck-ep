@@ -223,9 +223,12 @@
   function demoList(s) {
     const base = (s.demos && s.demos.versions) || [];
     const mix = mixOf(s);
-    const versions = mix
-      ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
-      : base;
+    const versions = mix && hasB(s)
+      ? [{ label: versionLabel(s, "A").replace(`${s.title} — `, ""), url: mix, linkLabel: "Open in Dropbox" },
+         { label: versionLabel(s, "B").replace(`${s.title} — `, ""), url: s.versionB.url, linkLabel: "Open in Dropbox" }, ...base]
+      : mix
+        ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
+        : base;
     const items = versions.map((item) => {
       const url = demoUrl(item);
       const right = url
@@ -308,7 +311,26 @@
      across the playlist and the song-card players. */
   const ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5v14L8.6 12z" fill="currentColor"/></svg>';
   const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5v14L15.4 12z" fill="currentColor"/></svg>';
-  const PL = SONGS.filter((s) => s.latestMix && s.latestMix.url && /\barr\d+/i.test(String(s.latestMix.file || "")));
+  /* A/B versions: a song with a versionB entry ({ url, file, note }) in data.js
+     gets its current latestMix labeled "Version A" and its Version B listed
+     right after it. Songs without a Version B keep their plain title.
+     Each playlist track: { key, song, ver: "" | "A" | "B", url, file, label, note }.
+     note: optional per-track text shown in the playlist's NOTE section
+     (latestMix.note for the current/Version A track, versionB.note for Version B). */
+  const arrTag = (file) => { const m = String(file || "").match(/\barr\d+/i); return m ? m[0] : ""; };
+  const hasB = (s) => Boolean(s.versionB && s.versionB.url);
+  const versionLabel = (s, ver) => {
+    const tag = arrTag(ver === "B" ? s.versionB.file : (s.latestMix && s.latestMix.file));
+    return `${s.title} — Version ${ver}${tag ? ` (${tag})` : ""}`;
+  };
+  const PL = [];
+  SONGS.filter((s) => s.latestMix && s.latestMix.url && /\barr\d+/i.test(String(s.latestMix.file || ""))).forEach((s) => {
+    const b = hasB(s);
+    PL.push({ key: s.id + (b ? "-A" : ""), song: s, ver: b ? "A" : "", url: s.latestMix.url, file: s.latestMix.file,
+      label: b ? versionLabel(s, "A") : s.title, note: String(s.latestMix.note || "").trim() });
+    if (b) PL.push({ key: s.id + "-B", song: s, ver: "B", url: s.versionB.url, file: s.versionB.file,
+      label: versionLabel(s, "B"), note: String(s.versionB.note || "").trim() });
+  });
   let plAudio = null;
   let plIdx = -1;
   const plDurs = {};
@@ -321,10 +343,10 @@
 
   function playlistMarkup() {
     const n = PL.length;
-    const rows = PL.map((s, i) => `<li>
+    const rows = PL.map((tr, i) => `<li${tr.ver === "B" ? ' class="pl-b-row"' : ""}>
           <button type="button" data-plrow="${i}" aria-current="false">
-            <span class="i">${String(s.n).padStart(2, "0")}</span>
-            <span class="t">${esc(s.title)}</span>
+            <span class="i">${tr.ver === "B" ? "" : String(tr.song.n).padStart(2, "0")}</span>
+            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
             <span class="d"></span>
           </button>
         </li>`).join("");
@@ -335,6 +357,7 @@
             <div class="pl-k">Latest arrangements</div>
             <div class="pl-title" id="pl-title">Press play to start</div>
             <div class="pl-sub" id="pl-sub">${n} track${n === 1 ? "" : "s"} · in EP order</div>
+            <div class="pl-note" id="pl-note"><span class="pl-note-k">Note:</span> <span class="pl-note-t empty" id="pl-note-t">—</span></div>
           </div>
           <div class="pl-ctrls">
             <button type="button" class="pl-b" data-pl="prev" aria-label="Previous track">${ICON_PREV}</button>
@@ -358,12 +381,18 @@
     const d = plAudio.duration, t = plAudio.currentTime;
     const frac = plIdx >= 0 && isFinite(d) && d > 0 ? t / d : 0;
     const s = plIdx >= 0 ? PL[plIdx] : null;
-    if (s && isFinite(d)) plDurs[s.id] = d;
+    if (s && isFinite(d)) plDurs[s.key] = d;
     pl.classList.toggle("playing", playing);
-    $("#pl-title").textContent = s ? s.title : "Press play to start";
+    $("#pl-title").textContent = s ? s.label : "Press play to start";
     $("#pl-sub").textContent = s
-      ? `Track ${plIdx + 1} of ${PL.length} · ${s.latestMix.file || "Latest mix"}`
+      ? `Track ${plIdx + 1} of ${PL.length} · ${s.file || "Latest mix"}`
       : `${PL.length} track${PL.length === 1 ? "" : "s"} · in EP order`;
+    const noteEl = $("#pl-note-t");
+    if (noteEl) {
+      const txt = s && s.note ? s.note : "";
+      noteEl.textContent = txt || "—";
+      noteEl.classList.toggle("empty", !txt);
+    }
     const tg = $("#pl-toggle");
     tg.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
     tg.setAttribute("aria-label", playing ? "Pause" : "Play");
@@ -382,7 +411,7 @@
       const dd = row.querySelector(".d");
       if (dd) dd.innerHTML = on && playing
         ? '<span class="eq" aria-label="Playing"><i></i><i></i><i></i></span>'
-        : (plDurs[PL[i].id] ? plFmt(plDurs[PL[i].id]) : "");
+        : (plDurs[PL[i].key] ? plFmt(plDurs[PL[i].key]) : "");
     });
   }
 
@@ -395,7 +424,7 @@
     i = (i + PL.length) % PL.length;
     if (plIdx !== i) {
       plIdx = i;
-      plAudio.src = PL[i].latestMix.url;
+      plAudio.src = PL[i].url;
       plAudio.currentTime = 0;
     } else if (fromStart) {
       plAudio.currentTime = 0;
