@@ -60,6 +60,10 @@ window.TOM_HOUCK_EP = {
      Leave the array empty ([]) to hide the section. */
   updates: [
     {
+      date: "Dec 28, 2026",
+      text: "I Wonder What You’re Thinking arrangement is done, its arr3 pre-pro mix is up in New Demos, and it has been added to the playlist."
+    },
+    {
       date: "Dec 27, 2026",
       text: "Theme to an Imaginary Love Story arrangement is done, its pre-pro mix is up, and it has been added to the playlist. My God is Bigger has been updated to its arr3 pre-pro mix."
     },
@@ -488,7 +492,13 @@ Your future’s overdue`,
       stageNotes: {
         deposit: "No deposit received — if kept, deposit amount updates."
       },
+      /* Rob, Dec 28: if kept — drums Darius, Nick on electric, acoustic & bass, Rob on keys, James on vocals. */
       flags: {
+        drums: "Darius Ross",
+        bass: "Nick Matzke",
+        acoustic: "Nick Matzke",
+        rhythm: "Nick Matzke",
+        gtrEdits: true,
         keys: "Rob Hitchcock",
         leadVox: "James O’Neal"
       },
@@ -537,6 +547,12 @@ That’s what I remember`,
         "Synthwave and The Killers",
         "Very good"
       ],
+      /* Latest mix for this song (mp3). When url is set, the card player plays it
+         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      latestMix: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AIiUvVBSgk9LaqUfVpy1ImI/I%20Wonder%20What%20You%27re%20Thinking%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "I Wonder What You're Thinking arr3.mp3"
+      },
       demos: {
         latestUrl: "",
         versions: [
@@ -546,7 +562,7 @@ That’s what I remember`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["suno"]
+      done: ["suno", "arrange"]
     },
     {
       id: "always-always-beautiful",
@@ -646,6 +662,7 @@ That’s what I remember`,
           title: "If 07 I Wonder What You’re Thinking is kept",
           rows: [
             { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
+            { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
             { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
             { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 200 },
             { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
@@ -653,10 +670,10 @@ That’s what I remember`,
             { item: "Dolby Atmos Mix", who: "Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
             { item: "Mastering", who: "Chris Henderson", when: "Final delivery", paid: 0, due: 50 }
           ],
-          subtotal: { label: "Subtotal if 07 is kept", paid: 0, due: 2150, note: "Brings balance due to $17,710 · total $20,710" }
+          subtotal: { label: "Subtotal if 07 is kept", paid: 0, due: 2450, note: "Brings balance due to $18,010 · total $21,010" }
         }
       ],
-      both: { label: "If Both Possible Cuts (07 & 08) Are Kept", paid: 0, due: 4600, note: "Brings balance due to $20,160 · total $23,160" }
+      both: { label: "If Both Possible Cuts (07 & 08) Are Kept", paid: 0, due: 4900, note: "Brings balance due to $20,460 · total $23,460" }
     }
   },
 
