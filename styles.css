@@ -1460,3 +1460,5 @@ td.song { white-space: normal; line-height: 1.5; }
 @media (max-width: 760px) {
   .pl-list .pl-final { margin-top: 4px; white-space: normal; }
 }
+
+.next-list .agenda .agenda-sub { list-style: circle; margin-top: 2px; padding-left: 1.2em; }
