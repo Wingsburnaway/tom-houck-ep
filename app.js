@@ -159,6 +159,7 @@
     ).join("")).join("");
     const rows = SONGS.map((s) => {
       const cells = phases.map((p) => p.stages.map((st, i) => {
+        if (s.cut) return `<td class="na ${i ? "" : "grp"}" title="Cut (Dec 28)">${mk("na")}</td>`;
         if (!applies(s, st)) return `<td class="na ${i ? "" : "grp"}">${mk("na")}</td>`;
         const done = isDone(s, st.id);
         return `<td class="${i ? "" : "grp"} ${st.optional ? "opt" : ""}" title="${esc(hintOf(s, st))}">${mk(done ? "done" : "open")}</td>`;
@@ -167,7 +168,7 @@
         s.instrumental ? `<span class="mark inst">Instrumental</span>` : "",
         s.note ? `<span class="mark note">${esc(s.note)}</span>` : ""
       ].join("");
-      return `<tr>
+      return `<tr${s.cut ? ' class="is-cut"' : ""}>
         <td class="song">
           <button type="button" data-goto="${s.id}">${esc(s.title)}</button>
           ${marks}
@@ -223,9 +224,12 @@
   function demoList(s) {
     const base = (s.demos && s.demos.versions) || [];
     const mix = mixOf(s);
-    const versions = mix && hasB(s)
-      ? [{ label: versionLabel(s, "A", s.latestMix.file).replace(`${s.title} — `, ""), url: mix, linkLabel: "Open in Dropbox" },
-         ...altsOf(s).map((v) => ({ label: versionLabel(s, v.ver, v.file).replace(`${s.title} — `, ""), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
+    const mainVer = (s.latestMix && s.latestMix.version) || "A";
+    const demoLabel = (ver, file, selected) =>
+      versionLabel(s, ver, file).replace(`${s.title} — `, "") + (selected ? " — Selected" : "");
+    const versions = mix && (hasB(s) || (s.latestMix && s.latestMix.version))
+      ? [{ label: demoLabel(mainVer, s.latestMix.file, s.latestMix.selected), url: mix, linkLabel: "Open in Dropbox" },
+         ...altsOf(s).map((v) => ({ label: demoLabel(v.ver, v.file, v.selected), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
       : mix
         ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
         : base;
@@ -253,6 +257,19 @@
     }).join("");
     const notes = [s.note, s.stageNotes && s.stageNotes.deposit].filter(Boolean);
     const note = notes.map((t) => `<p class="song-note">${esc(t)}</p>`).join("");
+    const todo = Array.isArray(s.tomNotesDec28) ? s.tomNotesDec28 : [];
+    const todoHtml = todo.length
+      ? `<div class="todo-dec28">
+        <h4>Tom’s notes (Dec 28)</h4>
+        ${s.cut
+          ? `<p>${esc(todo.map((x) => typeof x === "string" ? x : x.text).join(" "))}</p>`
+          : `<ul>${todo.map((x) => {
+              const text = typeof x === "string" ? x : x.text;
+              const done = typeof x === "object" && x.done;
+              return `<li class="${done ? "is-done" : ""}"><span class="mk ${done ? "done" : "open"}" role="img" aria-label="${done ? "Done" : "To do"}"></span><span>${esc(text)}</span></li>`;
+            }).join("")}</ul>`}
+      </div>`
+      : "";
     const notesHtml = notesPanel(s);
     const notesDetails = notesHtml
       ? `<details class="brk notes">
@@ -260,13 +277,14 @@
         <div class="notes-body">${notesHtml}</div>
       </details>`
       : "";
-    return `<article class="card" id="song-${s.id}">
+    return `<article class="card${s.cut ? " is-cut" : ""}" id="song-${s.id}">
       <span class="num" aria-hidden="true">${String(s.n).padStart(2, "0")}</span>
       <h3>${esc(s.title)}</h3>
       <p class="sub">${esc(s.subtitle)}</p>
       ${note}
-      ${miniPlayer(s)}
-      ${bars}
+      ${s.cut ? "" : miniPlayer(s)}
+      ${todoHtml}
+      ${s.cut ? "" : bars}
       <details class="brk lyrics">
         <summary>Lyrics</summary>
         <div class="ly-body">${lyricsPanel(s)}</div>
@@ -298,10 +316,13 @@
     const list = (Array.isArray(DATA.updates) ? DATA.updates : [])
       .filter((u) => u && String(u.text || "").trim());
     sec.hidden = !list.length;
-    root.innerHTML = list.map((u) => `<li>
+    root.innerHTML = list.map((u) => {
+      const items = Array.isArray(u.items) ? u.items.filter(Boolean) : [];
+      return `<li${items.length ? ' class="update-wide"' : ""}>
           <span class="when">${esc(u.date || "")}</span>
-          <div><p>${esc(u.text)}</p></div>
-        </li>`).join("");
+          <div><p>${esc(u.text)}</p>${items.length ? `<ul class="agenda">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+        </li>`;
+    }).join("");
   }
 
   /* ---------- Arrangement playlist (modeled on the WBA site playlist) ----------
@@ -336,12 +357,13 @@
     return `${s.title} — Version ${ver}${tag ? ` (${tag})` : ""}`;
   };
   const PL = [];
-  SONGS.filter((s) => s.latestMix && s.latestMix.url && /\barr\d+/i.test(String(s.latestMix.file || ""))).forEach((s) => {
+  SONGS.filter((s) => !s.cut && s.latestMix && s.latestMix.url && (s.latestMix.version || /\barr\d+/i.test(String(s.latestMix.file || "")))).forEach((s) => {
     const alts = altsOf(s);
-    const b = alts.length > 0;
-    PL.push({ key: s.id + (b ? "-A" : ""), song: s, ver: b ? "A" : "", url: s.latestMix.url, file: s.latestMix.file,
-      label: b ? versionLabel(s, "A", s.latestMix.file) : s.title, note: String(s.latestMix.note || "").trim() });
-    alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, url: v.url, file: v.file,
+    const b = alts.length > 0 || Boolean(s.latestMix.version);
+    const v0 = b ? String(s.latestMix.version || "A") : "";
+    PL.push({ key: s.id + (b ? "-" + v0 : ""), song: s, ver: v0, first: true, selected: Boolean(s.latestMix.selected), url: s.latestMix.url, file: s.latestMix.file,
+      label: b ? versionLabel(s, v0, s.latestMix.file) : s.title, note: String(s.latestMix.note || "").trim() });
+    alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, first: false, selected: Boolean(v.selected), url: v.url, file: v.file,
       label: versionLabel(s, v.ver, v.file), note: String(v.note || "").trim() }));
   });
   let plAudio = null;
@@ -356,10 +378,10 @@
 
   function playlistMarkup() {
     const n = PL.length;
-    const rows = PL.map((tr, i) => `<li${tr.ver && tr.ver !== "A" ? ' class="pl-b-row"' : ""}>
+    const rows = PL.map((tr, i) => `<li${!tr.first ? ' class="pl-b-row"' : ""}>
           <button type="button" data-plrow="${i}" aria-current="false">
-            <span class="i">${tr.ver && tr.ver !== "A" ? "" : String(tr.song.n).padStart(2, "0")}</span>
-            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
+            <span class="i">${tr.first ? String(tr.song.n).padStart(2, "0") : ""}</span>
+            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}${tr.selected ? ` <span class="pl-ver pl-selected">Selected</span>` : ""}</span>
             <span class="d"></span>
           </button>
         </li>`).join("");
@@ -534,6 +556,12 @@
             <td class="num paid has" data-label="Paid">${money(tt.paid)}</td>
             <td class="num due" data-label="Still Due">${money(tt.due)}</td>
           </tr>`;
+    }
+
+    if (Array.isArray(F.cut) && F.cut.length) {
+      body += `<tr class="ps-sec cuts"><th scope="rowgroup" colspan="5">Cut Songs</th></tr>`
+        + colHead("cuts")
+        + F.cut.map((r) => payRow(r, { cls: "cut" })).join("");
     }
 
     const P = F.possibleCuts;

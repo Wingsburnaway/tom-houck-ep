@@ -1408,3 +1408,37 @@ td.song { white-space: normal; line-height: 1.5; }
   box-shadow: inset 0 0 0 1px rgba(31, 36, 33, 0.55);
   outline: none;
 }
+
+/* Dec 28: selected versions, cut songs, and dated to-dos. */
+.pl-list .pl-selected { color: #F4F2ED; background: var(--pine); margin-left: 2px; }
+.todo-dec28 {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--pine);
+  background: rgba(63, 90, 74, .07);
+  border-radius: 0 6px 6px 0;
+}
+.todo-dec28 h4 {
+  margin: 0 0 8px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+.todo-dec28 ul { list-style: none; margin: 0; padding: 0; }
+.todo-dec28 li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 0.95rem/1.5 var(--sans);
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.todo-dec28 li:last-child { margin-bottom: 0; }
+.todo-dec28 .mk { flex: 0 0 auto; margin-top: 4px; }
+.todo-dec28 li.is-done { color: var(--ink-soft); }
+.todo-dec28 p { margin: 0; font: 400 0.95rem/1.5 var(--sans); color: var(--ink); }
+.card.is-cut > .song-note:first-of-type { font-weight: 700; color: var(--ink); }
+#tbl tr.is-cut td.song .mark.note { font-weight: 700; color: var(--ink); }
+.updates .next-list > li.update-wide { grid-column: 1 / -1; }
+.card.is-cut > .sub + .song-note { font-weight: 700; color: var(--ink); }

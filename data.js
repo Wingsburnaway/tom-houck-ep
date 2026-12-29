@@ -25,6 +25,9 @@
      automatically. Other latestMix files (such as the duet demo)
      stay on their song card only.
 
+     When only one version remains, put it in latestMix with version: "A" / "B" / "C"
+     and selected: true to show a Selected chip. A song with cut: true is left out of the playlist.
+
      A/B/C versions: to add a Version B to a song, add this next to its
      latestMix (url and file from the NEW DEMOS folder link, dl=1):
        versionB: { url: "https://www.dropbox.com/scl/fo/...", file: "Song verB.mp3" }
@@ -75,6 +78,19 @@ window.TOM_HOUCK_EP = {
   /* Dashboard "Updates" list (newest first). Each entry: date + text.
      Leave the array empty ([]) to hide the section. */
   updates: [
+    {
+      date: "Dec 28, 2026 (evening)",
+      text: "Tom’s notes on the arrangements.",
+      items: [
+        "I Wonder What You’re Thinking cut.",
+        "All other songs confirmed in.",
+        "The Dark Horse: try 8 bars of instrumental before the outro, or go straight into the outro; add a run-up after the first chorus.",
+        "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
+        "My Southern Star: Version C selected (missing C-chord bar added); probably retard only at the final G chord.",
+        "Say Hello to Jesus: Version C selected; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
+        "Always Always Beautiful: keep Version A; make the ending cleaner."
+      ]
+    },
     {
       date: "Dec 28, 2026",
       text: "Songs that need arrangement A/B's are now posted. Awaiting Tom's further notes on My God is Bigger and I Wonder What You're Thinking Version A, and his notes on these additional versions."
@@ -254,6 +270,11 @@ Wouldn’t you rather say you knew it all along?`,
         file: "The Dark Horse verB.mp3",
         note: "Shorter Post-Chorus (after Chorus 3)"
       },
+      tomNotesDec28: [
+        "Try 8 bars of instrumental before the outro, between the 4 and 12 bars tried.",
+        "Alternative: go straight from the final chorus into the outro (0 bars), as originally written.",
+        "Add the run-up at the end of the first chorus leading back into the intro riff. The current version needs an extra measure.",
+      ],
       demos: {
         latestUrl: "",
         versions: [
@@ -329,6 +350,10 @@ Who holds the world in his hand`,
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALjtHo57BSlxudFY0WhSWtc/My%20God%20Is%20Bigger%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "My God Is Bigger arr3.mp3"
       },
+      tomNotesDec28: [
+        "Keep the direction of the later version (arr3), especially the big gospel choir sound.",
+        "Mix in the guitars as discussed.",
+      ],
       demos: {
         latestUrl: "",
         versions: [
@@ -428,19 +453,19 @@ Through the days and nights, a shining light….`,
         "Country power ballad",
         "Pretty strong"
       ],
-      /* Latest mix for this song (mp3). When url is set, the card player plays it
-         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKhJJugq74yFcIOXrIMLkzA/My%20Southern%20Star%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "My Southern Star arr2.mp3"
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AFYs0ItlEXYcIdw6b1ArGoA/My%20Southern%20Star%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "My Southern Star verC.mp3",
+        version: "C",
+        selected: true,
+        note: "Piano outro with missing C bar added"
       },
-      /* Version B (alternate mix). Shown in the playlist right after Version A
-         and in this song card's Demos list. */
-      versionB: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AB3aKOkaUTnEnLuc65FoOaU/My%20Southern%20Star%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "My Southern Star verB.mp3",
-        note: "Original piano demo-based outro – additional chords and tags"
-      },
+      tomNotesDec28: [
+        { text: "Full-band ending is now correct.", done: true },
+        { text: "Add the missing bar (a C chord) to the piano outro — addressed in Version C.", done: true },
+        "Probably don’t retard until the final G chord.",
+      ],
       demos: {
         latestUrl: "",
         versions: [
@@ -500,24 +525,19 @@ Your future’s overdue`,
         "Good for Tanner",
         "Interesting changes and vibes"
       ],
-      /* Latest mix for this song (mp3). When url is set, the card player plays it
-         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AB2F1Mk0i_wjaO-pKF7ZdJ8/Say%20Hello%20to%20Jesus%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Say Hello to Jesus arr2.mp3"
-      },
-      /* Alternate versions. Shown in the playlist right after Version A (B, then C)
-         and in this song card's Demos list. */
-      versionB: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/APQGMEoiBGwcUNG_fZ0mhIY/Say%20Hello%20to%20Jesus%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Say Hello to Jesus verB.mp3",
-        note: "Full Chorus 3 (no drop) – acoustic pulled back"
-      },
-      versionC: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AL696HPI_mKkS-TH_bwtDR8/Say%20Hello%20to%20Jesus%20verc.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Say Hello to Jesus verc.mp3",
+        version: "C",
+        selected: true,
         note: "Chorus 3 with choke – acoustic pulled back"
       },
+      tomNotesDec28: [
+        "Use Version C.",
+        "Keep the emphasis on “Savior.”",
+        "Use the drumming approach from the original Suno version in the first verse and chorus. Discuss this with Darius.",
+      ],
       demos: {
         latestUrl: "",
         versions: [
@@ -534,12 +554,11 @@ Your future’s overdue`,
       n: 7,
       title: "I Wonder What You’re Thinking",
       subtitle: "Synth rock",
-      /* Subtle on-card / grid note. This song is in production with the others. */
-      note: "Possible Cut · No Deposit",
+      cut: true,
+      note: "Cut (Dec 28)",
       stageNotes: {
-        deposit: "No deposit received — if kept, deposit amount updates."
+        deposit: "No deposit received for this song."
       },
-      /* Rob, Dec 28: if kept — drums Darius, Nick on electric, acoustic & bass, Rob on keys, James on vocals. */
       flags: {
         drums: "Darius Ross",
         bass: "Nick Matzke",
@@ -594,15 +613,13 @@ That’s what I remember`,
         "Synthwave and The Killers",
         "Very good"
       ],
-      /* Latest mix for this song (mp3). When url is set, the card player plays it
-         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
-      latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AIiUvVBSgk9LaqUfVpy1ImI/I%20Wonder%20What%20You%27re%20Thinking%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "I Wonder What You're Thinking arr3.mp3"
-      },
+      tomNotesDec28: [
+        "Bigger project to get right — bagged for now, hopefully revisit in the future.",
+      ],
       demos: {
         latestUrl: "",
         versions: [
+          { label: "arr3 — Cut (Dec 28)", url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AIiUvVBSgk9LaqUfVpy1ImI/I%20Wonder%20What%20You%27re%20Thinking%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1", linkLabel: "Open in Dropbox", note: "" },
           { label: "Latest bounce", url: "", note: "Not linked yet" },
           { label: "Original demo", url: "", note: "In the Drive folder" },
           { label: "Suno flat BPM demo", url: "", note: "In the Drive folder" },
@@ -616,9 +633,9 @@ That’s what I remember`,
       n: 8,
       title: "Always Always Beautiful",
       subtitle: "Duet",
-      note: "Possible Cut · No Deposit",
+      note: "Confirmed · No Deposit",
       stageNotes: {
-        deposit: "No deposit received — if kept, deposit amount updates."
+        deposit: "No deposit received — full producer’s fee still due."
       },
       /* Instrumentation matches Say Hello to Jesus. */
       flags: {
@@ -631,19 +648,17 @@ That’s what I remember`,
         leadVox: "James O’Neal"
       },
       lyrics: "",
-      /* Latest mix for this song (mp3). When url is set, the card player plays it
-         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALQodzxUhrLzFti5NWcdqDk/Always%20Always%20Beautiful%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Always Always Beautiful arr2.mp3"
+        file: "Always Always Beautiful arr2.mp3",
+        version: "A",
+        selected: true
       },
-      /* Version B (alternate mix). Shown in the playlist right after Version A
-         and in this song card's Demos list. */
-      versionB: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AFKJuGWBAtuYRXbDz7gUv04/Always%20Always%20Beautiful%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Always Always Beautiful verB.mp3",
-        note: "Shorter outro"
-      },
+      tomNotesDec28: [
+        "Keep the length of Version A.",
+        "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending).",
+      ],
       demos: {
         latestUrl: "",
         versions: [
@@ -662,8 +677,8 @@ That’s what I remember`,
      Financials (bottom of the dashboard, before the footer).
      One line-item payment schedule table with five columns:
      Line Item | Who / Details | When Due | Paid | Still Due
-     Section 1 lists the confirmed 6 songs (01–06) in date order.
-     Section 2 lists each possible cut (08, 07) as optional add-on line items.
+     The confirmed 7 songs (01–06 and 08) are listed in date order.
+     Cut songs are listed below that at $0.
      Amounts are plain numbers in dollars; the page formats them as $3,000.
      A text amount (e.g. "Quote TBD") is shown as written.
      Leave financials out to hide the section.
@@ -672,63 +687,39 @@ That’s what I remember`,
     title: "Payment Schedule & Financials",
     columns: ["Line Item", "Who / Details", "When Due", "Paid", "Still Due"],
     confirmed: {
-      title: "Confirmed 6 Songs (Songs 01–06 — Deposit Paid)",
+      title: "Confirmed 7 Songs (Songs 01–06 and 08)",
       rows: [
-        { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · 6 songs × $500 (half of $1,000/song)", when: "Paid Nov 23, 2026", paid: 3000, due: 0 },
+        { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · 6 songs × $500, songs 01–06 (half of $1,000/song)", when: "Paid Nov 23, 2026", paid: 3000, due: 0 },
+        { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000, no deposit received)", when: "Confirmed Dec 28, 2026", paid: 0, due: 500 },
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1500 },
+        { item: "Bass, Acoustic & Electric Guitars", who: "08 Always Always Beautiful · Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
         { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 900 },
         { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 800 },
+        { item: "Lead Vocals — James O’Neal", who: "08 Always Always Beautiful · James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
         { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 1600 },
         { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 1000 },
+        { item: "Keys & Sampling", who: "08 Always Always Beautiful · Rob Hitchcock", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 200 },
         { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
         { item: "Electric Guitar Solo", who: "Garrett Turney · The Dark Horse", when: "Prior to mixdown", paid: 0, due: 100 },
         { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 300 },
         { item: "Hendyamps Studio", who: "6 hrs @ $85/hr (Nick solos/re-amping + Tom’s piano for My Southern Star)", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 510 },
         { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · 6 songs × $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 3000 },
+        { item: "Producer’s Fee — Balance", who: "08 Always Always Beautiful · Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
         { item: "Mixing", who: "Rob Hitchcock · 6 songs × $350", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 2100 },
+        { item: "Mixing", who: "08 Always Always Beautiful · Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
         { item: "Dolby Atmos Mix", who: "Nick Matzke · 6 songs × $150", when: "Post-mix / mastering", paid: 0, due: 900 },
+        { item: "Dolby Atmos Mix", who: "08 Always Always Beautiful · Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
         { item: "Mastering", who: "Chris Henderson · 6 songs × $50", when: "Final delivery", paid: 0, due: 300 },
+        { item: "Mastering", who: "08 Always Always Beautiful · Chris Henderson", when: "Final delivery", paid: 0, due: 50 },
         { item: "Background Vocals (where needed)", who: "TBD", when: "TBD", paid: 0, due: "Quote TBD" }
       ],
-      total: { label: "Confirmed 6-Song Total", paid: 3000, due: 15560, total: 18560 }
+      total: { label: "Confirmed 7-Song Total", paid: 3000, due: 18010, total: 21010 }
     },
-    possibleCuts: {
-      title: "Possible Cuts — Optional Add-Ons (No Deposit Received · Only If Kept)",
-      badge: "Possible Cut · No Deposit",
-      groups: [
-        {
-          title: "If 08 Always Always Beautiful is kept",
-          rows: [
-            { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
-            { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
-            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
-            { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 200 },
-            { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
-            { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
-            { item: "Dolby Atmos Mix", who: "Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
-            { item: "Mastering", who: "Chris Henderson", when: "Final delivery", paid: 0, due: 50 }
-          ],
-          subtotal: { label: "Subtotal if 08 is kept", paid: 0, due: 2450, note: "Brings balance due to $18,010 · total $21,010" }
-        },
-        {
-          title: "If 07 I Wonder What You’re Thinking is kept",
-          rows: [
-            { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · $500 (half of $1,000)", when: "When confirmed", paid: 0, due: 500 },
-            { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
-            { item: "Lead Vocals — James O’Neal", who: "James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
-            { item: "Keys & Sampling", who: "Rob Hitchcock", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 200 },
-            { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
-            { item: "Mixing", who: "Rob Hitchcock", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 350 },
-            { item: "Dolby Atmos Mix", who: "Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
-            { item: "Mastering", who: "Chris Henderson", when: "Final delivery", paid: 0, due: 50 }
-          ],
-          subtotal: { label: "Subtotal if 07 is kept", paid: 0, due: 2450, note: "Brings balance due to $18,010 · total $21,010" }
-        }
-      ],
-      both: { label: "If Both Possible Cuts (07 & 08) Are Kept", paid: 0, due: 4900, note: "Brings balance due to $20,460 · total $23,460" }
-    }
+    cut: [
+        { item: "07 I Wonder What You’re Thinking", who: "Cut (Dec 28) — no deposit received", when: "—", paid: 0, due: 0 }
+    ]
   },
 
   /* ---------------------------------------------------------------------------
