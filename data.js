@@ -84,8 +84,7 @@ window.TOM_HOUCK_EP = {
       items: [
         "I Wonder What You’re Thinking cut.",
         "All other songs confirmed in.",
-        "The Dark Horse: add a run-up after the first chorus.",
-        "The Dark Horse: Version C selected; goes straight from the final chorus into the outro, with no instrumental.",
+        "The Dark Horse Versions C, D and E posted, all with the extra bar at the end of Chorus 1; Tom to pick one.",
         "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
         "My Southern Star: Version C selected (missing C-chord bar added); probably retard only at the final G chord.",
         "Say Hello to Jesus: Version C selected; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
@@ -257,17 +256,31 @@ Wouldn’t you rather say you knew it all along?`,
         "Review lyrics, make less wordy in chorus",
         "Figure out ending"
       ],
-      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
+      /* Current versions for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/APV1ra844g5D3WbwQ3VXR7c/The%20Dark%20Horse%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "The Dark Horse verC.mp3",
         version: "C",
-        selected: true,
-        note: "Straight to outro from final chorus (no instrumental)"
+        note: "Extra bar at end of Chorus 1 – full outro as written"
       },
+      altVersions: [
+        {
+          ver: "D",
+          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AAPJq4E0JYD7Hx4RVn9JNYw/The%20Dark%20Horse%20verD.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+          file: "The Dark Horse verD.mp3",
+          note: "Extra bar at end of Chorus 1 – straight to outro from last chorus (skips the solo chord progression)"
+        },
+        {
+          ver: "E",
+          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKY8mHnOID79JwajQmZ3b6A/The%20Dark%20Horse%20verE.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+          file: "The Dark Horse verE.mp3",
+          note: "Extra bar at end of Chorus 1 – even shorter outro after last chorus"
+        }
+      ],
       tomNotesDec28: [
-        { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — addressed in Version C: goes straight from the final chorus into the outro (0 bars).", done: true },
-        "Add the run-up at the end of the first chorus leading back into the intro riff. The current version needs an extra measure.",
+        { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — Versions C, D and E each have a different outro.", done: true },
+        { text: "Add the run-up at the end of the first chorus leading back into the intro riff, with an extra measure — addressed in Versions C, D and E.", done: true },
+        "Tom to pick C, D or E.",
       ],
       demos: {
         latestUrl: "",
