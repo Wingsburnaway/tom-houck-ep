@@ -79,6 +79,10 @@ window.TOM_HOUCK_EP = {
      Leave the array empty ([]) to hide the section. */
   updates: [
     {
+      date: "Dec 29, 2026",
+      text: "Always Always Beautiful Version D posted: extended outro like Version A, with an a cappella ending."
+    },
+    {
       date: "Dec 28, 2026 (evening)",
       text: "Tom’s notes on the arrangements.",
       items: [
@@ -666,10 +670,18 @@ That’s what I remember`,
         file: "Always Always Beautiful verC.mp3",
         note: "Shorter ending – a cappella on the last word"
       },
+      altVersions: [
+        {
+          ver: "D",
+          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALSWtyJFBgQ5WPR-znv81-g/Always%20Always%20Beautiful%20verD.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+          file: "Always Always Beautiful verD.mp3",
+          note: "Extended outro like Version A – a cappella ending"
+        }
+      ],
       tomNotesDec28: [
         "Keep the length of Version A.",
         { text: "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending) — addressed in Version C.", done: true },
-        "Tom to pick A or C",
+        "Tom to pick A, C or D",
       ],
       demos: {
         latestUrl: "",
