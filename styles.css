@@ -351,7 +351,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .pl-list [data-plrow].on { background: rgba(226, 203, 168, .28); box-shadow: inset 3px 0 0 var(--pine); }
 .pl-list [data-plrow].on .i, .pl-list [data-plrow].on .t { color: var(--pine); }
 /* A/B version chips in the playlist. */
-.pl-list .pl-ver {
+.pl-list .pl-ver, .card .pl-ver {
   display: inline-block;
   vertical-align: 2px;
   margin-left: 6px;
@@ -1451,4 +1451,12 @@ td.song { white-space: normal; line-height: 1.5; }
   letter-spacing: 0;
   font: 600 1rem/1.3 var(--serif);
   color: var(--pine);
+}
+
+.pl-list .pl-final, .card .pl-final { color: #F4F2ED; background: var(--pine); }
+.card-final { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0; }
+.card .card-final .pl-final { margin-left: 0; }
+.card-final-note { font: 400 0.9rem/1.4 var(--sans); color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .pl-list .pl-final { margin-top: 4px; white-space: normal; }
 }

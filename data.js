@@ -25,8 +25,8 @@
      automatically. Other latestMix files (such as the duet demo)
      stay on their song card only.
 
-     When only one version remains, put it in latestMix with version: "A" / "B" / "C"
-     only. A song with cut: true is left out of the playlist.
+     For a final track, put it in latestMix with final: true. It is labeled
+     "Final Pre-Production Demo". A song with cut: true is left out of the playlist.
 
      A/B/C versions: to add a Version B to a song, add this next to its
      latestMix (url and file from the NEW DEMOS folder link, dl=1):
@@ -82,8 +82,9 @@ window.TOM_HOUCK_EP = {
       date: "Dec 29, 2026",
       text: "",
       items: [
-        "Always Always Beautiful Version D posted: extended outro like Version A, with an a cappella ending.",
-        "The Dark Horse Version F posted: run-up also on the last-chorus transition into the epic ending."
+        "Always Always Beautiful final pre-production demo posted: extended outro, with an a cappella ending.",
+        "The Dark Horse final pre-production demo posted: run-up also on the last-chorus transition into the epic ending.",
+        "Tom signed off on The Dark Horse and Always Always Beautiful — song selection complete. Next: $500 deposit for Always Always Beautiful."
       ]
     },
     {
@@ -92,17 +93,17 @@ window.TOM_HOUCK_EP = {
       items: [
         "I Wonder What You’re Thinking cut.",
         "All other songs confirmed in.",
-        "The Dark Horse Versions C, D and E posted, all with the extra bar at the end of Chorus 1; Tom to pick one.",
+        "The Dark Horse: alternate demos posted, all with the extra bar at the end of Chorus 1; Tom to pick one.",
         "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
-        "My Southern Star: using Version C (missing C-chord bar added); probably retard only at the final G chord.",
-        "Say Hello to Jesus: using Version C; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
-        "Always Always Beautiful: keep Version A; make the ending cleaner.",
-        "Always Always Beautiful Version C posted: shorter ending, a cappella on the last word."
+        "My Southern Star: using the demo with the missing C-chord bar added; probably retard only at the final G chord.",
+        "Say Hello to Jesus: chorus demo with choke; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
+        "Always Always Beautiful: keep the length; make the ending cleaner.",
+        "Always Always Beautiful alternate demo posted: shorter ending, a cappella on the last word."
       ]
     },
     {
       date: "Dec 28, 2026",
-      text: "Songs that need arrangement A/B's are now posted. Awaiting Tom's further notes on My God is Bigger and I Wonder What You're Thinking Version A, and his notes on these additional versions."
+      text: "Songs with alternate arrangements are now posted. Awaiting Tom's further notes on My God is Bigger and I Wonder What You're Thinking, and his notes on these additional versions."
     },
     {
       date: "Dec 28, 2026",
@@ -198,7 +199,8 @@ Surrounded by all of Your glory`,
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ABFLKYq3Z2iIVOVY7mUVeE8/A%20Taste%20of%20Forever%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "A Taste of Forever arr2.mp3"
+        file: "A Taste of Forever arr2.mp3",
+        final: true
       },
       demos: {
         latestUrl: "",
@@ -267,35 +269,15 @@ Wouldn’t you rather say you knew it all along?`,
       ],
       /* Current versions for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/APV1ra844g5D3WbwQ3VXR7c/The%20Dark%20Horse%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "The Dark Horse verC.mp3",
-        version: "C",
-        note: "Extra bar at end of Chorus 1 – full outro as written"
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AHnFaSQ3eYw6VqMeqXfwo5E/The%20Dark%20Horse%20verF.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "The Dark Horse verF.mp3",
+        final: true,
+        note: "Run-up at end of Chorus 1 and on the last-chorus transition into the epic ending"
       },
-      altVersions: [
-        {
-          ver: "D",
-          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AAPJq4E0JYD7Hx4RVn9JNYw/The%20Dark%20Horse%20verD.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-          file: "The Dark Horse verD.mp3",
-          note: "Extra bar at end of Chorus 1 – straight to outro from last chorus (skips the solo chord progression)"
-        },
-        {
-          ver: "E",
-          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKY8mHnOID79JwajQmZ3b6A/The%20Dark%20Horse%20verE.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-          file: "The Dark Horse verE.mp3",
-          note: "Extra bar at end of Chorus 1 – even shorter outro after last chorus"
-        },
-        {
-          ver: "F",
-          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AHnFaSQ3eYw6VqMeqXfwo5E/The%20Dark%20Horse%20verF.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-          file: "The Dark Horse verF.mp3",
-          note: "Run-up at end of Chorus 1 and on the last-chorus transition into the epic ending"
-        }
-      ],
       tomNotesDec28: [
-        { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — Versions C, D and E each have a different outro.", done: true },
-        { text: "Add the run-up at the end of the first chorus leading back into the intro riff, with an extra measure — addressed in Versions C, D and E.", done: true },
-        "Tom to pick C, D, E or F.",
+        { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — addressed in the final pre-production demo.", done: true },
+        { text: "Add the run-up at the end of the first chorus leading back into the intro riff, with an extra measure — addressed in the final pre-production demo.", done: true },
+        { text: "Tom picked the final pre-production demo — signed off Dec 29.", done: true },
       ],
       demos: {
         latestUrl: "",
@@ -370,7 +352,8 @@ Who holds the world in his hand`,
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALjtHo57BSlxudFY0WhSWtc/My%20God%20Is%20Bigger%20arr3.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "My God Is Bigger arr3.mp3"
+        file: "My God Is Bigger arr3.mp3",
+        final: true
       },
       tomNotesDec28: [
         "Keep the direction of the later version (arr3), especially the big gospel choir sound.",
@@ -411,7 +394,8 @@ Who holds the world in his hand`,
          and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACNfYyu1vSN4BBypMlphufE/Theme%20to%20an%20Imaginary%20Love%20Story%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Theme to an Imaginary Love Story arr2.mp3"
+        file: "Theme to an Imaginary Love Story arr2.mp3",
+        final: true
       },
       demos: {
         latestUrl: "",
@@ -479,12 +463,12 @@ Through the days and nights, a shining light….`,
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AFYs0ItlEXYcIdw6b1ArGoA/My%20Southern%20Star%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "My Southern Star verC.mp3",
-        version: "C",
+        final: true,
         note: "Piano outro with missing C bar added"
       },
       tomNotesDec28: [
         { text: "Full-band ending is now correct.", done: true },
-        { text: "Add the missing bar (a C chord) to the piano outro — addressed in Version C.", done: true },
+        { text: "Add the missing bar (a C chord) to the piano outro — addressed in the final pre-production demo.", done: true },
         "Probably don’t retard until the final G chord.",
       ],
       demos: {
@@ -550,11 +534,11 @@ Your future’s overdue`,
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AL696HPI_mKkS-TH_bwtDR8/Say%20Hello%20to%20Jesus%20verc.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Say Hello to Jesus verc.mp3",
-        version: "C",
+        final: true,
         note: "Chorus 3 with choke – acoustic pulled back"
       },
       tomNotesDec28: [
-        "Use Version C.",
+        { text: "Use the final pre-production demo.", done: true },
         "Keep the emphasis on “Savior.”",
         "Use the drumming approach from the original Suno version in the first verse and chorus. Discuss this with Darius.",
       ],
@@ -670,28 +654,15 @@ That’s what I remember`,
       lyrics: "",
       /* Current versions for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALQodzxUhrLzFti5NWcdqDk/Always%20Always%20Beautiful%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Always Always Beautiful arr2.mp3",
-        version: "A",
-        note: ""
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALSWtyJFBgQ5WPR-znv81-g/Always%20Always%20Beautiful%20verD.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Always Always Beautiful verD.mp3",
+        final: true,
+        note: "Extended outro – a cappella ending"
       },
-      versionC: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AEHVuGBCZVj8ysTOrdRkXCY/Always%20Always%20Beautiful%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "Always Always Beautiful verC.mp3",
-        note: "Shorter ending – a cappella on the last word"
-      },
-      altVersions: [
-        {
-          ver: "D",
-          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALSWtyJFBgQ5WPR-znv81-g/Always%20Always%20Beautiful%20verD.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-          file: "Always Always Beautiful verD.mp3",
-          note: "Extended outro like Version A – a cappella ending"
-        }
-      ],
       tomNotesDec28: [
-        "Keep the length of Version A.",
-        { text: "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending) — addressed in Version C.", done: true },
-        "Tom to pick A, C or D",
+        { text: "Keep the length of the original extended outro.", done: true },
+        { text: "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending) — addressed in the final pre-production demo.", done: true },
+        { text: "Tom picked the final pre-production demo — signed off Dec 29.", done: true },
       ],
       demos: {
         latestUrl: "",
@@ -724,7 +695,7 @@ That’s what I remember`,
       title: "Confirmed 7 Songs (Songs 01–06 and 08)",
       rows: [
         { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · 6 songs × $500, songs 01–06 (half of $1,000/song)", when: "Paid Nov 23, 2026", paid: 3000, due: 0 },
-        { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000, no deposit received)", when: "Due after Tom’s sign-off (if applicable)", paid: 0, due: 500 },
+        { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000, no deposit received)", when: "Due now (song selection signed off Dec 29)", paid: 0, due: 500 },
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1500 },

@@ -194,7 +194,7 @@
   function miniPlayer(s) {
     const mix = mixOf(s);
     const url = mix || (s.demos && s.demos.latestUrl);
-    const label = mix ? "Latest mix" : "Latest bounce";
+    const label = mix ? ((s.latestMix.final) ? "Final Pre-Production Demo" : "Latest mix") : "Latest bounce";
     if (!url) {
       return `<div class="mini none" data-mini="${esc(s.id)}">
         <button class="mp-btn" type="button" disabled aria-label="Placeholder player for ${esc(s.title)}">${ICON_PLAY}</button>
@@ -227,7 +227,9 @@
     const mainVer = (s.latestMix && s.latestMix.version) || "A";
     const demoLabel = (ver, file) =>
       versionLabel(s, ver, file).replace(`${s.title} — `, "");
-    const versions = mix && (hasB(s) || (s.latestMix && s.latestMix.version))
+    const versions = mix && s.latestMix.final
+      ? [{ label: "Final Pre-Production Demo", url: mix, linkLabel: "Open in Dropbox" }, ...base]
+      : mix && (hasB(s) || (s.latestMix && s.latestMix.version))
       ? [{ label: demoLabel(mainVer, s.latestMix.file), url: mix, linkLabel: "Open in Dropbox" },
          ...altsOf(s).map((v) => ({ label: demoLabel(v.ver, v.file), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
       : mix
@@ -282,6 +284,7 @@
       <h3>${esc(s.title)}</h3>
       <p class="sub">${esc(s.subtitle)}</p>
       ${note}
+      ${!s.cut && s.latestMix && s.latestMix.final ? `<p class="card-final"><span class="pl-ver pl-final">Final Pre-Production Demo</span>${s.latestMix.note ? `<span class="card-final-note">${esc(s.latestMix.note)}</span>` : ""}</p>` : ""}
       ${s.cut ? "" : miniPlayer(s)}
       ${todoHtml}
       ${s.cut ? "" : bars}
@@ -357,11 +360,12 @@
     return `${s.title} — Version ${ver}${tag ? ` (${tag})` : ""}`;
   };
   const PL = [];
-  SONGS.filter((s) => !s.cut && s.latestMix && s.latestMix.url && (s.latestMix.version || /\barr\d+/i.test(String(s.latestMix.file || "")))).forEach((s) => {
+  SONGS.filter((s) => !s.cut && s.latestMix && s.latestMix.url && (s.latestMix.final || s.latestMix.version || /\barr\d+/i.test(String(s.latestMix.file || "")))).forEach((s) => {
     const alts = altsOf(s);
-    const b = alts.length > 0 || Boolean(s.latestMix.version);
+    const final = Boolean(s.latestMix.final);
+    const b = !final && (alts.length > 0 || Boolean(s.latestMix.version));
     const v0 = b ? String(s.latestMix.version || "A") : "";
-    PL.push({ key: s.id + (b ? "-" + v0 : ""), song: s, ver: v0, first: true, url: s.latestMix.url, file: s.latestMix.file,
+    PL.push({ key: s.id + (b ? "-" + v0 : ""), song: s, ver: v0, final, first: true, url: s.latestMix.url, file: s.latestMix.file,
       label: b ? versionLabel(s, v0, s.latestMix.file) : s.title, note: String(s.latestMix.note || "").trim() });
     alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, first: false, url: v.url, file: v.file,
       label: versionLabel(s, v.ver, v.file), note: String(v.note || "").trim() }));
@@ -381,7 +385,7 @@
     const rows = PL.map((tr, i) => `<li${!tr.first ? ' class="pl-b-row"' : ""}>
           <button type="button" data-plrow="${i}" aria-current="false">
             <span class="i">${tr.first ? String(tr.song.n).padStart(2, "0") : ""}</span>
-            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
+            <span class="t">${esc(tr.song.title)}${tr.final ? ` <span class="pl-ver pl-final">Final Pre-Production Demo</span>` : ""}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
             <span class="d"></span>
           </button>
         </li>`).join("");
@@ -420,7 +424,7 @@
     pl.classList.toggle("playing", playing);
     $("#pl-title").textContent = s ? s.label : "Press play to start";
     $("#pl-sub").textContent = s
-      ? `Track ${plIdx + 1} of ${PL.length} · ${s.file || "Latest mix"}`
+      ? `Track ${plIdx + 1} of ${PL.length} · ${s.final ? "Final Pre-Production Demo" : (s.file || "Latest mix")}`
       : `${PL.length} track${PL.length === 1 ? "" : "s"} · in EP order`;
     const noteEl = $("#pl-note-t");
     if (noteEl) {
