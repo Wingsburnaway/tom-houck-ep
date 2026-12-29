@@ -84,7 +84,8 @@ window.TOM_HOUCK_EP = {
       items: [
         "I Wonder What You’re Thinking cut.",
         "All other songs confirmed in.",
-        "The Dark Horse: try 8 bars of instrumental before the outro, or go straight into the outro; add a run-up after the first chorus.",
+        "The Dark Horse: add a run-up after the first chorus.",
+        "The Dark Horse: Version C selected; goes straight from the final chorus into the outro, with no instrumental.",
         "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
         "My Southern Star: Version C selected (missing C-chord bar added); probably retard only at the final G chord.",
         "Say Hello to Jesus: Version C selected; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
@@ -256,23 +257,16 @@ Wouldn’t you rather say you knew it all along?`,
         "Review lyrics, make less wordy in chorus",
         "Figure out ending"
       ],
-      /* Latest mix for this song (mp3). When url is set, the card player plays it
-         and is labeled "Latest mix"; the Demos list gets a Latest mix link. */
+      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ACxlwnopN6afFLoEPW_OHOk/The%20Dark%20Horse%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "The Dark Horse arr2.mp3",
-        note: "Longer Post-Chorus (after Chorus 3)"
-      },
-      /* Version B (alternate mix). Shown in the playlist right after Version A
-         and in this song card's Demos list. */
-      versionB: {
-        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AG7gc5gveCIT17a_C89sYAk/The%20Dark%20Horse%20verB.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
-        file: "The Dark Horse verB.mp3",
-        note: "Shorter Post-Chorus (after Chorus 3)"
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/APV1ra844g5D3WbwQ3VXR7c/The%20Dark%20Horse%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "The Dark Horse verC.mp3",
+        version: "C",
+        selected: true,
+        note: "Straight to outro from final chorus (no instrumental)"
       },
       tomNotesDec28: [
-        "Try 8 bars of instrumental before the outro, between the 4 and 12 bars tried.",
-        "Alternative: go straight from the final chorus into the outro (0 bars), as originally written.",
+        { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — addressed in Version C: goes straight from the final chorus into the outro (0 bars).", done: true },
         "Add the run-up at the end of the first chorus leading back into the intro riff. The current version needs an extra measure.",
       ],
       demos: {
