@@ -225,11 +225,11 @@
     const base = (s.demos && s.demos.versions) || [];
     const mix = mixOf(s);
     const mainVer = (s.latestMix && s.latestMix.version) || "A";
-    const demoLabel = (ver, file, selected) =>
-      versionLabel(s, ver, file).replace(`${s.title} — `, "") + (selected ? " — Selected" : "");
+    const demoLabel = (ver, file) =>
+      versionLabel(s, ver, file).replace(`${s.title} — `, "");
     const versions = mix && (hasB(s) || (s.latestMix && s.latestMix.version))
-      ? [{ label: demoLabel(mainVer, s.latestMix.file, s.latestMix.selected), url: mix, linkLabel: "Open in Dropbox" },
-         ...altsOf(s).map((v) => ({ label: demoLabel(v.ver, v.file, v.selected), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
+      ? [{ label: demoLabel(mainVer, s.latestMix.file), url: mix, linkLabel: "Open in Dropbox" },
+         ...altsOf(s).map((v) => ({ label: demoLabel(v.ver, v.file), url: v.url, linkLabel: "Open in Dropbox" })), ...base]
       : mix
         ? [{ label: "Latest mix", url: mix, linkLabel: "Open in Dropbox" }, ...base]
         : base;
@@ -361,9 +361,9 @@
     const alts = altsOf(s);
     const b = alts.length > 0 || Boolean(s.latestMix.version);
     const v0 = b ? String(s.latestMix.version || "A") : "";
-    PL.push({ key: s.id + (b ? "-" + v0 : ""), song: s, ver: v0, first: true, selected: Boolean(s.latestMix.selected), url: s.latestMix.url, file: s.latestMix.file,
+    PL.push({ key: s.id + (b ? "-" + v0 : ""), song: s, ver: v0, first: true, url: s.latestMix.url, file: s.latestMix.file,
       label: b ? versionLabel(s, v0, s.latestMix.file) : s.title, note: String(s.latestMix.note || "").trim() });
-    alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, first: false, selected: Boolean(v.selected), url: v.url, file: v.file,
+    alts.forEach((v) => PL.push({ key: s.id + "-" + v.ver, song: s, ver: v.ver, first: false, url: v.url, file: v.file,
       label: versionLabel(s, v.ver, v.file), note: String(v.note || "").trim() }));
   });
   let plAudio = null;
@@ -381,7 +381,7 @@
     const rows = PL.map((tr, i) => `<li${!tr.first ? ' class="pl-b-row"' : ""}>
           <button type="button" data-plrow="${i}" aria-current="false">
             <span class="i">${tr.first ? String(tr.song.n).padStart(2, "0") : ""}</span>
-            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}${tr.selected ? ` <span class="pl-ver pl-selected">Selected</span>` : ""}</span>
+            <span class="t">${esc(tr.song.title)}${tr.ver ? ` <span class="pl-ver pl-ver-${tr.ver.toLowerCase()}">Version ${tr.ver}</span>` : ""}</span>
             <span class="d"></span>
           </button>
         </li>`).join("");

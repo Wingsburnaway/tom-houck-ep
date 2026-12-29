@@ -1409,8 +1409,7 @@ td.song { white-space: normal; line-height: 1.5; }
   outline: none;
 }
 
-/* Dec 28: selected versions, cut songs, and dated to-dos. */
-.pl-list .pl-selected { color: #F4F2ED; background: var(--pine); margin-left: 2px; }
+/* Dec 28: cut songs and dated to-dos. */
 .todo-dec28 {
   margin: 14px 0;
   padding: 12px 14px;

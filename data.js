@@ -26,7 +26,7 @@
      stay on their song card only.
 
      When only one version remains, put it in latestMix with version: "A" / "B" / "C"
-     and selected: true to show a Selected chip. A song with cut: true is left out of the playlist.
+     only. A song with cut: true is left out of the playlist.
 
      A/B/C versions: to add a Version B to a song, add this next to its
      latestMix (url and file from the NEW DEMOS folder link, dl=1):
@@ -86,8 +86,8 @@ window.TOM_HOUCK_EP = {
         "All other songs confirmed in.",
         "The Dark Horse Versions C, D and E posted, all with the extra bar at the end of Chorus 1; Tom to pick one.",
         "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
-        "My Southern Star: Version C selected (missing C-chord bar added); probably retard only at the final G chord.",
-        "Say Hello to Jesus: Version C selected; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
+        "My Southern Star: using Version C (missing C-chord bar added); probably retard only at the final G chord.",
+        "Say Hello to Jesus: using Version C; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
         "Always Always Beautiful: keep Version A; make the ending cleaner.",
         "Always Always Beautiful Version C posted: shorter ending, a cappella on the last word."
       ]
@@ -461,12 +461,11 @@ Through the days and nights, a shining light….`,
         "Country power ballad",
         "Pretty strong"
       ],
-      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
+      /* Current mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AFYs0ItlEXYcIdw6b1ArGoA/My%20Southern%20Star%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "My Southern Star verC.mp3",
         version: "C",
-        selected: true,
         note: "Piano outro with missing C bar added"
       },
       tomNotesDec28: [
@@ -533,12 +532,11 @@ Your future’s overdue`,
         "Good for Tanner",
         "Interesting changes and vibes"
       ],
-      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
+      /* Current mix for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AL696HPI_mKkS-TH_bwtDR8/Say%20Hello%20to%20Jesus%20verc.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Say Hello to Jesus verc.mp3",
         version: "C",
-        selected: true,
         note: "Chorus 3 with choke – acoustic pulled back"
       },
       tomNotesDec28: [
