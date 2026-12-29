@@ -80,7 +80,11 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 29, 2026",
-      text: "Always Always Beautiful Version D posted: extended outro like Version A, with an a cappella ending."
+      text: "",
+      items: [
+        "Always Always Beautiful Version D posted: extended outro like Version A, with an a cappella ending.",
+        "The Dark Horse Version F posted: run-up also on the last-chorus transition into the epic ending."
+      ]
     },
     {
       date: "Dec 28, 2026 (evening)",
@@ -280,12 +284,18 @@ Wouldn’t you rather say you knew it all along?`,
           url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AKY8mHnOID79JwajQmZ3b6A/The%20Dark%20Horse%20verE.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
           file: "The Dark Horse verE.mp3",
           note: "Extra bar at end of Chorus 1 – even shorter outro after last chorus"
+        },
+        {
+          ver: "F",
+          url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AHnFaSQ3eYw6VqMeqXfwo5E/The%20Dark%20Horse%20verF.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+          file: "The Dark Horse verF.mp3",
+          note: "Run-up at end of Chorus 1 and on the last-chorus transition into the epic ending"
         }
       ],
       tomNotesDec28: [
         { text: "Instrumental length before the outro (8 bars, or 0 bars as originally written) — Versions C, D and E each have a different outro.", done: true },
         { text: "Add the run-up at the end of the first chorus leading back into the intro riff, with an extra measure — addressed in Versions C, D and E.", done: true },
-        "Tom to pick C, D or E.",
+        "Tom to pick C, D, E or F.",
       ],
       demos: {
         latestUrl: "",

@@ -314,13 +314,13 @@
     const root = $("#updates-root");
     if (!sec || !root) return;
     const list = (Array.isArray(DATA.updates) ? DATA.updates : [])
-      .filter((u) => u && String(u.text || "").trim());
+      .filter((u) => u && (String(u.text || "").trim() || (Array.isArray(u.items) && u.items.some(Boolean))));
     sec.hidden = !list.length;
     root.innerHTML = list.map((u) => {
       const items = Array.isArray(u.items) ? u.items.filter(Boolean) : [];
       return `<li${items.length ? ' class="update-wide"' : ""}>
           <span class="when">${esc(u.date || "")}</span>
-          <div><p>${esc(u.text)}</p>${items.length ? `<ul class="agenda">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+          <div>${u.text ? `<p>${esc(u.text)}</p>` : ""}${items.length ? `<ul class="agenda">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
         </li>`;
     }).join("");
   }
