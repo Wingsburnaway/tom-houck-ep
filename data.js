@@ -88,7 +88,8 @@ window.TOM_HOUCK_EP = {
         "My God is Bigger: keep the arr3 direction, especially the gospel choir; mix in the guitars as discussed.",
         "My Southern Star: Version C selected (missing C-chord bar added); probably retard only at the final G chord.",
         "Say Hello to Jesus: Version C selected; keep the emphasis on “Savior”; discuss first-verse and chorus drumming with Darius.",
-        "Always Always Beautiful: keep Version A; make the ending cleaner."
+        "Always Always Beautiful: keep Version A; make the ending cleaner.",
+        "Always Always Beautiful Version C posted: shorter ending, a cappella on the last word."
       ]
     },
     {
@@ -655,16 +656,22 @@ That’s what I remember`,
         leadVox: "James O’Neal"
       },
       lyrics: "",
-      /* Selected mix for this song (mp3). Unused versions were removed from the site. */
+      /* Current versions for this song (mp3). Unused versions were removed from the site. */
       latestMix: {
         url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/ALQodzxUhrLzFti5NWcdqDk/Always%20Always%20Beautiful%20arr2.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
         file: "Always Always Beautiful arr2.mp3",
         version: "A",
-        selected: true
+        note: ""
+      },
+      versionC: {
+        url: "https://www.dropbox.com/scl/fo/n5sorcd4fjaet2c46h6ej/AEHVuGBCZVj8ysTOrdRkXCY/Always%20Always%20Beautiful%20verC.mp3?rlkey=lokcqpj7wa0l4hhfjn2j5448n&dl=1",
+        file: "Always Always Beautiful verC.mp3",
+        note: "Shorter ending – a cappella on the last word"
       },
       tomNotesDec28: [
         "Keep the length of Version A.",
-        "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending).",
+        { text: "Make the ending cleaner: a single sustained note, or possibly a cappella “for me” (Tom is not sure about the a cappella ending) — addressed in Version C.", done: true },
+        "Tom to pick A or C",
       ],
       demos: {
         latestUrl: "",
