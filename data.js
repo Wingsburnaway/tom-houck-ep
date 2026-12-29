@@ -702,7 +702,7 @@ That’s what I remember`,
       title: "Confirmed 7 Songs (Songs 01–06 and 08)",
       rows: [
         { item: "Producer’s Fee — Deposit", who: "Rob Hitchcock · 6 songs × $500, songs 01–06 (half of $1,000/song)", when: "Paid Nov 23, 2026", paid: 3000, due: 0 },
-        { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000, no deposit received)", when: "Confirmed Dec 28, 2026", paid: 0, due: 500 },
+        { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000, no deposit received)", when: "Due after Tom’s sign-off (if applicable)", paid: 0, due: 500 },
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1500 },
@@ -725,7 +725,8 @@ That’s what I remember`,
         { item: "Dolby Atmos Mix", who: "08 Always Always Beautiful · Nick Matzke", when: "Post-mix / mastering", paid: 0, due: 150 },
         { item: "Mastering", who: "Chris Henderson · 6 songs × $50", when: "Final delivery", paid: 0, due: 300 },
         { item: "Mastering", who: "08 Always Always Beautiful · Chris Henderson", when: "Final delivery", paid: 0, due: 50 },
-        { item: "Background Vocals (where needed)", who: "TBD", when: "TBD", paid: 0, due: "Quote TBD" }
+        { item: "Background Vocals (where needed)", who: "TBD", when: "TBD", paid: 0, due: "Quote TBD" },
+        { item: "Simone Gundy (BG vox + Always Always Beautiful leads): quote pending", who: "Simone Gundy", when: "TBD", paid: null, due: "Quote pending" }
       ],
       total: { label: "Confirmed 7-Song Total", paid: 3000, due: 18010, total: 21010 }
     },
