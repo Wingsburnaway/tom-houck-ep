@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 31, 2026",
+      text: "Final bounces are complete for all 7 pre-production demos."
+    },
+    {
+      date: "Dec 31, 2026",
       text: "Deposit received for Always Always Beautiful. Click/guides sent to Darius and Stormy Cooper ahead of the Jan 4 drum session (10 AM–6 PM). Quotes requested from James & Simone; Zoom calls with Dave and Nick coming in the next week. Pace: drums, remote guitars, orchestration and some vocals in the first half of January; remote keys and revisions in the second half; Hendyamps piano/lead guitar and remaining vocals in the first half of February; final edits and mixing in Nashville in the second half."
     },
     {
@@ -219,7 +223,7 @@ Surrounded by all of Your glory`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "dark-horse",
@@ -296,7 +300,7 @@ Wouldn’t you rather say you knew it all along?`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "my-god-is-bigger",
@@ -376,7 +380,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "theme",
@@ -414,7 +418,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "southern-star",
@@ -488,7 +492,7 @@ Through the days and nights, a shining light….`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "say-hello",
@@ -559,7 +563,7 @@ Your future’s overdue`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     },
     {
       id: "i-wonder",
@@ -682,7 +686,7 @@ That’s what I remember`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange", "click"]
+      done: ["deposit", "suno", "arrange", "click", "finalBounce"]
     }
   ],
 
