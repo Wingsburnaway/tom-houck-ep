@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 31, 2026",
+      text: "The Dark Horse: the guitar solo is now a keys solo (Rob), so the electric guitar solo ($100) is removed. No background vocals on My Southern Star."
+    },
+    {
+      date: "Dec 31, 2026",
       text: "Final bounces are complete for all 7 pre-production demos."
     },
     {
@@ -236,8 +240,7 @@ Surrounded by all of Your glory`,
         acoustic: "Nick Matzke",
         rhythm: "Nick Matzke",
         gtrEdits: true,
-        keys: "Rob Hitchcock",
-        eg2: "Garrett Turney",
+        keys: "Rob Hitchcock (incl. keys solo)",
         leadVox: "James O’Neal"
       },
       lyrics: `You gotta give me a chance
@@ -432,8 +435,7 @@ Who holds the world in his hand`,
         rhythm: "Nick Matzke",
         gtrEdits: true,
         keys: "Tom Houck",
-        leadVox: "James O’Neal",
-        bgVox: "If needed"
+        leadVox: "James O’Neal"
       },
       lyrics: `When storm clouds covered the sun
 I never thought I’d be the one
@@ -710,8 +712,7 @@ That’s what I remember`,
         { item: "Producer’s Fee — Deposit", who: "08 Always Always Beautiful · Rob Hitchcock · $500 (first half of $1,000)", when: "Paid Dec 31, 2026", paid: 500, due: 0 },
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027, 10 AM–6 PM (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027, 10 AM–6 PM (confirmed)", paid: 0, due: 800 },
-        { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1500 },
-        { item: "Bass, Acoustic & Electric Guitars", who: "08 Always Always Beautiful · Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
+        { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 6 songs × $300 (01, 02, 03, 05, 06, 08; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1800 },
         { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Vocal sessions (proposed: Jan 5–12; remaining vocals Feb 1–14)", paid: 0, due: 900 },
         { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Vocal sessions (proposed: Jan 5–12; remaining vocals Feb 1–14)", paid: 0, due: 800 },
         { item: "Lead Vocals — James O’Neal", who: "08 Always Always Beautiful · James O’Neal", when: "Vocal sessions (proposed: Jan 5–12; remaining vocals Feb 1–14)", paid: 0, due: 400 },
@@ -719,7 +720,6 @@ That’s what I remember`,
         { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 17–25, 2027 (proposed, remote)", paid: 0, due: 1000 },
         { item: "Keys & Sampling", who: "08 Always Always Beautiful · Rob Hitchcock", when: "Jan 17–25, 2027 (proposed, remote)", paid: 0, due: 200 },
         { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
-        { item: "Electric Guitar Solo", who: "Garrett Turney · The Dark Horse", when: "Prior to mixdown", paid: 0, due: 100 },
         { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Feb 1–14, 2027 (proposed, Richmond)", paid: 0, due: 300 },
         { item: "Hendyamps Studio", who: "6 hrs @ $85/hr (Nick solos/re-amping + Tom’s piano for My Southern Star)", when: "Feb 1–14, 2027 (proposed, Richmond)", paid: 0, due: 510 },
         { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · 6 songs × $500 remaining", when: "Between final edits & mixdown (second half of Feb)", paid: 0, due: 3000 },
@@ -733,7 +733,7 @@ That’s what I remember`,
         { item: "Background Vocals (where needed)", who: "TBD — quote pending", when: "TBD", paid: 0, due: "Quote TBD" },
         { item: "Quotes requested: James O’Neal & Simone Gundy for BG vox on My God is Bigger; Simone Gundy lead vocal on Always Always Beautiful", who: "James O’Neal & Simone Gundy", when: "TBD", paid: null, due: "Quote pending" }
       ],
-      total: { label: "Confirmed 7-Song Total", paid: 3500, due: 17510, total: 21010 }
+      total: { label: "Confirmed 7-Song Total", paid: 3500, due: 17410, total: 20910 }
     },
     cut: [
         { item: "07 I Wonder What You’re Thinking", who: "Cut (Dec 28) — no deposit received", when: "—", paid: 0, due: 0 }
