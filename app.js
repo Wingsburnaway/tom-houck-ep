@@ -650,6 +650,9 @@
       while (d <= end && guard++ < 400) { black[d] = b.reason || "tour/travel"; d = addDays(d, 1); }
     });
 
+    const studio = {};
+    (C.studioBlackouts || []).forEach((b) => { if (b && b.date) studio[b.date] = b.label || "Stormy Cooper Media unavailable"; });
+
     const half = {};
     (C.halfDays || []).forEach((h) => { if (h && h.date) half[h.date] = h; });
 
@@ -669,17 +672,22 @@
         if (hit.some((i) => ms[i].kind === "booked")) cls.push("bk");
         const isBlack = Object.prototype.hasOwnProperty.call(black, key);
         if (isBlack) cls.push("blackout");
-        const halfDay = !isBlack && Object.prototype.hasOwnProperty.call(half, key) ? half[key] : null;
+        const studioBlack = !isBlack && Object.prototype.hasOwnProperty.call(studio, key) ? studio[key] : "";
+        if (studioBlack) cls.push("studio-blackout");
+        const halfDay = !isBlack && !studioBlack && Object.prototype.hasOwnProperty.call(half, key) ? half[key] : null;
         if (halfDay) cls.push("half-pm");
         const dow = (first + d - 1) % 7;
         if (dow === 0 || dow === 6) cls.push("we");
         const labels = hit.map((i) => `${ms[i].when} (${ms[i].status === "confirmed" ? "Confirmed" : "Proposed"})`).join("; ");
-        const corner = !isBlack && !halfDay && statuses.includes("confirmed") && statuses.includes("proposed")
+        const corner = !isBlack && !studioBlack && !halfDay && statuses.includes("confirmed") && statuses.includes("proposed")
           ? `<span class="cal-corner" aria-hidden="true" title="Also proposed"></span>` : "";
         const blackTitle = isBlack ? (key === "2027-01-31" ? "Rob unavailable" : `Rob unavailable (${black[key]})`) : (halfDay ? (halfDay.title || "Rob available afternoon only (half day)") : "");
+        const studioTag = studioBlack ? `<span class="cal-studio" aria-hidden="true">Studio</span>` : "";
+        const dayTitle = studioBlack ? [studioBlack, labels].filter(Boolean).join("; ") : (blackTitle || labels);
+        const dayText = [blackTitle || studioBlack, labels].filter(Boolean).join("; ");
         const pmTag = halfDay ? `<span class="cal-pm" aria-hidden="true">PM</span>` : "";
         const dots = hit.length ? `<span class="cal-dots" aria-hidden="true">${hit.map((i) => `<i class="dot ${esc(ms[i].kind)}">${i + 1}</i>`).join("")}</span>` : "";
-        cells += `<td class="${cls.join(" ")}"${blackTitle || labels ? ` title="${esc(blackTitle || labels)}"` : ""}><span class="cal-n">${d}</span>${corner}${pmTag}${dots}${labels || blackTitle ? `<span class="sr"> — ${esc([blackTitle, labels].filter(Boolean).join("; "))}</span>` : ""}</td>`;
+        cells += `<td class="${cls.join(" ")}"${dayTitle ? ` title="${esc(dayTitle)}"` : ""}><span class="cal-n">${d}</span>${corner}${pmTag}${studioTag}${dots}${dayText ? `<span class="sr"> — ${esc(dayText)}</span>` : ""}</td>`;
         if ((first + d) % 7 === 0 && d !== days) cells += `</tr><tr>`;
       }
       const tail = (first + days) % 7;
@@ -703,6 +711,7 @@
           <li><span class="cal-swatch proposed" aria-hidden="true"></span>Checkered = Proposed / Possible</li>
           <li><span class="cal-swatch confirmed overlap" aria-hidden="true"><i class="cal-corner"></i></span>Solid with checkered corner = Confirmed, with proposed sessions too</li>
           <li><span class="cal-swatch blackout" aria-hidden="true"></span>Blacked Out = Rob Unavailable</li>
+          ${Object.keys(studio).length ? `<li><span class="cal-swatch studio-blackout" aria-hidden="true"></span>Stormy Cooper Unavailable</li>` : ""}
           <li><span class="cal-swatch half-pm" aria-hidden="true"></span>Half-Dark = Half Day (PM Only)</li>
         </ul>`;
 
@@ -715,6 +724,7 @@
           <h3 class="fin-h">Milestones</h3>
           <ol class="cal-list">${list}</ol>
           ${C.blackoutNote ? `<div class="cal-blackout-note"><span class="cal-key blackout" aria-hidden="true"></span><div><p class="cal-when">${esc(C.blackoutNote.when)}</p><p class="cal-what">${esc(C.blackoutNote.what)}</p></div></div>` : ""}
+          ${C.blackoutNote && C.blackoutNote.studio ? `<div class="cal-blackout-note"><span class="cal-key studio-blackout" aria-hidden="true"></span><div><p class="cal-what">${esc(C.blackoutNote.studio)}</p></div></div>` : ""}
         </div>
       </div>`;
   }
