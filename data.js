@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 31, 2026",
+      text: "Quote in: James O’Neal — $200 for background vocals on My God is Bigger (awaiting Tom’s approval)."
+    },
+    {
+      date: "Dec 31, 2026",
       text: "The Dark Horse: the guitar solo is now a keys solo (Rob), so the electric guitar solo ($100) is removed. No background vocals on My Southern Star."
     },
     {
