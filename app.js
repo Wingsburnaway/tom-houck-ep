@@ -718,6 +718,7 @@
     return `<p class="kicker" id="calendar-title">Production calendar</p>
       <h2 class="sec-title">${esc(C.title || "January – February 2027 Production Calendar")}</h2>
       ${legend}
+      ${C.pace && Array.isArray(C.pace.items) ? `<div class="cal-pace"><h3 class="fin-h">${esc(C.pace.title || "Project pace")}</h3><ul>${C.pace.items.map((x) => `<li><strong>${esc(x.when)}</strong> — ${esc(x.what)}</li>`).join("")}</ul></div>` : ""}
       <div class="cal-layout">
         <div class="cal-grids">${months}</div>
         <div class="cal-side">

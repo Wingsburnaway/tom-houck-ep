@@ -1496,3 +1496,9 @@ td.song { white-space: normal; line-height: 1.5; }
   letter-spacing: 0;
   white-space: nowrap;
 }
+
+.cal-pace { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.cal-pace h3 { margin: 0 0 6px; }
+.cal-pace ul { margin: 0; padding-left: 1.15em; }
+.cal-pace li { margin: 3px 0; color: var(--ink-soft); line-height: 1.45; }
+.cal-pace strong { color: var(--ink); }
