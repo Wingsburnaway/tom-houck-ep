@@ -761,7 +761,9 @@ That’s what I remember`,
     blackouts: [
       { from: "2027-01-13", to: "2027-01-13", reason: "potential Bottomland rehearsal" },
       { from: "2027-01-15", to: "2027-01-17", reason: "tour/travel" },
-      { from: "2027-01-20", to: "2027-01-23", reason: "tour/travel" },
+      { from: "2027-01-20", to: "2027-01-21", reason: "tour/travel" },
+      { from: "2027-01-22", to: "2027-01-23", reason: "tour/travel; moving" },
+      { from: "2027-01-24", to: "2027-01-25", reason: "moving" },
       { from: "2027-01-28", to: "2027-01-31", reason: "tour/travel" },
       { from: "2027-02-02", to: "2027-02-04", reason: "recording" },
       { from: "2027-02-06", to: "2027-02-07", reason: "tour/travel" },
@@ -775,12 +777,11 @@ That’s what I remember`,
     ],
     /* Half days: Rob is available in the afternoon only (morning unavailable). */
     halfDays: [
-      { date: "2027-01-10", part: "pm", title: "Rob available afternoon only (half day)" },
-      { date: "2027-01-24", part: "pm", title: "Rob available afternoon only (half day — AM return travel)" }
+      { date: "2027-01-10", part: "pm", title: "Rob available afternoon only (half day)" }
     ],
     blackoutNote: {
       when: "Blacked-Out / Unavailable Dates",
-      what: "Rob unavailable: Jan 13, Jan 15–17, Jan 20–23, Jan 28–31, Feb 2–4, Feb 6–7, Feb 26–27. Half days (afternoon only): Jan 10, Jan 24.",
+      what: "Rob unavailable: Jan 13, Jan 15–17, Jan 20–25 (moving Jan 22–25), Jan 28–31, Feb 2–4, Feb 6–7, Feb 26–27. Half day (afternoon only): Jan 10.",
       studio: "Stormy Cooper unavailable: Jan 7, 18, 19"
     }
   },
