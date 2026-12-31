@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 31, 2026",
+      text: "Vocals are confirmed for Thu, Jan 14 at Stormy Cooper Media, 10 AM–6 PM: James O’Neal 10 AM–2 PM and Tanner Bishop 2–6 PM. If Simone isn’t available that day, James tracks his other two songs. Tanner’s proposed Jan 5–12 vocal window is removed. Jan 11 is a proposed half day at Stormy Cooper for Tanner, to be confirmed only if Simone comes in on the 14th and My God is Bigger leads still need doing; otherwise, Tanner’s second session will be in February alongside James’s. James’s second session is in February, date TBD. Simone’s quote is still pending."
+    },
+    {
+      date: "Dec 31, 2026",
       text: "James O’Neal’s earliest availability is Jan 14: one vocal session that day at Stormy Cooper, second session in February (date TBD)."
     },
     {
@@ -720,9 +724,9 @@ That’s what I remember`,
         { item: "Drums", who: "Darius Ross · whole project", when: "Mon, Jan 4, 2027, 10 AM–6 PM (confirmed)", paid: 0, due: 1000 },
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027, 10 AM–6 PM (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 6 songs × $300 (01, 02, 03, 05, 06, 08; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1800 },
-        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Proposed Jan 5–12; remaining vocals Feb 1–14", paid: 0, due: 900 },
-        { item: "Lead Vocals — James O’Neal", who: "3 songs × $400 (The Dark Horse, My Southern Star, Always Always Beautiful)", when: "Session 1 Jan 14 (proposed); session 2 February, date TBD", paid: 0, due: 1200 },
-        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Vocal sessions (proposed: Jan 5–12; remaining vocals Feb 1–14)", paid: 0, due: 1600 },
+        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Session 1 Jan 14, 2–6 PM (confirmed); session 2 Jan 11 half day if Simone is in on the 14th, otherwise February.", paid: 0, due: 900 },
+        { item: "Lead Vocals — James O’Neal", who: "3 songs × $400 (The Dark Horse, My Southern Star, Always Always Beautiful)", when: "Session 1 Jan 14, 10 AM–2 PM (confirmed); session 2 February, date TBD.", paid: 0, due: 1200 },
+        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan 14, 10 AM–6 PM (confirmed); Jan 11 half day (proposed, only if Simone is in on the 14th and My God is Bigger leads still need doing); remaining vocals in February", paid: 0, due: 1600 },
         { item: "Keys & Sampling", who: "Rob Hitchcock · 6 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 17–25, 2027 (proposed, remote)", paid: 0, due: 1200 },
         { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
         { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Feb 1–14, 2027 (proposed, Richmond)", paid: 0, due: 300 },
@@ -773,8 +777,8 @@ That’s what I remember`,
     milestones: [
       { kind: "booked", status: "confirmed", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4, 10 AM–6 PM (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross. Click/guide tracks sent to Darius and the Stormy Cooper engineer." },
       { kind: "range", status: "confirmed", from: "2027-01-05", to: "2027-01-14", when: "Jan 5–14", what: "Nick Matzke tracking bass, acoustic & electric guitars (remote)" },
-      { kind: "range", status: "proposed", from: "2027-01-05", to: "2027-01-12", except: ["2027-01-07"], when: "Jan 5–12", what: "Vocal sessions at Stormy Cooper Media — Tanner Bishop (avoid Thu Jan 7, Stormy Cooper Media unavailable; Jan 10 PM only)" },
-      { kind: "range", status: "proposed", from: "2027-01-14", to: "2027-01-14", when: "Thu, Jan 14", what: "James O’Neal vocal session 1 at Stormy Cooper Media (his earliest availability); session 2 in February, date TBD" },
+      { kind: "range", status: "proposed", from: "2027-01-11", to: "2027-01-11", when: "Mon, Jan 11 (conditional half day)", what: "Tanner Bishop vocal session 2 — half day at Stormy Cooper Media. Confirmed only if Simone comes in on the 14th and My God is Bigger leads still need doing; otherwise, Tanner’s second session moves to February alongside James’s." },
+      { kind: "booked", status: "confirmed", from: "2027-01-14", to: "2027-01-14", when: "Thu, Jan 14, 10 AM–6 PM (Booked)", what: "Vocals at Stormy Cooper Media — James O’Neal 10 AM–2 PM; Tanner Bishop 2–6 PM. If Simone isn’t available that day, James tracks his other two songs. James’s second session is in February, date TBD." },
       { kind: "range", status: "proposed", from: "2027-01-01", to: "2027-01-15", when: "Jan 1–15 (first half of January)", what: "Orchestration — Dave Hitchcock (remote)" },
       { kind: "range", status: "proposed", from: "2027-01-16", to: "2027-01-31", when: "Jan 16–31 (second half of January)", what: "Revisions to drums/guitars/orchestration/vocals as needed" },
       { kind: "range", status: "proposed", from: "2027-01-17", to: "2027-01-25", when: "Jan 17–25", what: "Keys & sampling — Rob Hitchcock (remote; can be done on blackout days)" },
