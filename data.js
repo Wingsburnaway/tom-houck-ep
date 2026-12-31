@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Dec 31, 2026",
+      text: "Click and guide tracks are complete for all 7 songs."
+    },
+    {
+      date: "Dec 31, 2026",
       text: "Schedule: anything not done by Jan 14 moves to the weeks of Feb 8 & 15 alongside Hendyamps; keys stay Jan 17–25 (remote, OK on blackout days); only vocals at Stormy Cooper after drums."
     },
     {
@@ -215,7 +219,7 @@ Surrounded by all of Your glory`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "dark-horse",
@@ -292,7 +296,7 @@ Wouldn’t you rather say you knew it all along?`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "my-god-is-bigger",
@@ -372,7 +376,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "theme",
@@ -410,7 +414,7 @@ Who holds the world in his hand`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "southern-star",
@@ -484,7 +488,7 @@ Through the days and nights, a shining light….`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "say-hello",
@@ -555,7 +559,7 @@ Your future’s overdue`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["deposit", "suno", "arrange"]
+      done: ["deposit", "suno", "arrange", "click"]
     },
     {
       id: "i-wonder",
@@ -678,7 +682,7 @@ That’s what I remember`,
           { label: "All versions", url: "DRIVE", note: "" }
         ]
       },
-      done: ["suno", "arrange"]
+      done: ["suno", "arrange", "click"]
     }
   ],
 
