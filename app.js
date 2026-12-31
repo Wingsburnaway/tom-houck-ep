@@ -638,7 +638,7 @@
         let d = m.from;
         const end = m.to || m.from;
         let guard = 0;
-        while (d <= end && guard++ < 400) { add(d, i); d = addDays(d, 1); }
+        while (d <= end && guard++ < 400) { if (!(m.except || []).includes(d)) add(d, i); d = addDays(d, 1); }
       }
     });
 

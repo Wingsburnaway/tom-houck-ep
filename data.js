@@ -79,6 +79,10 @@ window.TOM_HOUCK_EP = {
      Leave the array empty ([]) to hide the section. */
   updates: [
     {
+      date: "Dec 31, 2026",
+      text: "Schedule: anything not done by Jan 14 moves to the weeks of Feb 8 & 15 alongside Hendyamps; keys are remote; only vocals at Stormy Cooper after drums."
+    },
+    {
       date: "Dec 29, 2026",
       text: "",
       items: [
@@ -700,16 +704,16 @@ That’s what I remember`,
         { item: "Drum Studio", who: "Stormy Cooper Media · full day", when: "Mon, Jan 4, 2027 (confirmed)", paid: 0, due: 800 },
         { item: "Bass, Acoustic & Electric Guitars", who: "Nick Matzke · 5 songs × $300 (01, 02, 03, 05, 06; excludes Theme)", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 1500 },
         { item: "Bass, Acoustic & Electric Guitars", who: "08 Always Always Beautiful · Nick Matzke", when: "Jan 5–14, 2027 (confirmed)", paid: 0, due: 300 },
-        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 900 },
-        { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 800 },
-        { item: "Lead Vocals — James O’Neal", who: "08 Always Always Beautiful · James O’Neal", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 400 },
-        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Jan vocal sessions (proposed: wks of Jan 4/11/18)", paid: 0, due: 1600 },
-        { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 1000 },
-        { item: "Keys & Sampling", who: "08 Always Always Beautiful · Rob Hitchcock", when: "Jan 17–25, 2027 (proposed)", paid: 0, due: 200 },
+        { item: "Lead Vocals — Tanner Bishop", who: "3 songs × $300 (Taste of Forever, My God is Bigger, Say Hello to Jesus)", when: "Vocal sessions (proposed: Jan 5–12, or wks of Feb 8/15)", paid: 0, due: 900 },
+        { item: "Lead Vocals — James O’Neal", who: "2 songs × $400 (The Dark Horse, My Southern Star)", when: "Vocal sessions (proposed: Jan 5–12, or wks of Feb 8/15)", paid: 0, due: 800 },
+        { item: "Lead Vocals — James O’Neal", who: "08 Always Always Beautiful · James O’Neal", when: "Vocal sessions (proposed: Jan 5–12, or wks of Feb 8/15)", paid: 0, due: 400 },
+        { item: "Vocal Studio", who: "Stormy Cooper Media · 2 full days @ $800/day (4 sessions)", when: "Vocal sessions (proposed: Jan 5–12, or wks of Feb 8/15)", paid: 0, due: 1600 },
+        { item: "Keys & Sampling", who: "Rob Hitchcock · 5 songs × $200 (Tom plays piano on My Southern Star — $0)", when: "Weeks of Feb 8 & Feb 15, 2027 (proposed, remote)", paid: 0, due: 1000 },
+        { item: "Keys & Sampling", who: "08 Always Always Beautiful · Rob Hitchcock", when: "Weeks of Feb 8 & Feb 15, 2027 (proposed, remote)", paid: 0, due: 200 },
         { item: "Orchestration", who: "Dave Hitchcock · 2 songs (My God is Bigger, Theme)", when: "Prior to mixdown", paid: 0, due: 750 },
         { item: "Electric Guitar Solo", who: "Garrett Turney · The Dark Horse", when: "Prior to mixdown", paid: 0, due: 100 },
-        { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 300 },
-        { item: "Hendyamps Studio", who: "6 hrs @ $85/hr (Nick solos/re-amping + Tom’s piano for My Southern Star)", when: "Week of Feb 8, 2027 (proposed)", paid: 0, due: 510 },
+        { item: "Solos & Re-amping", who: "Nick Matzke · in-person session at Hendyamps", when: "Weeks of Feb 8 & Feb 15, 2027 (proposed, Richmond)", paid: 0, due: 300 },
+        { item: "Hendyamps Studio", who: "6 hrs @ $85/hr (Nick solos/re-amping + Tom’s piano for My Southern Star)", when: "Weeks of Feb 8 & Feb 15, 2027 (proposed, Richmond)", paid: 0, due: 510 },
         { item: "Producer’s Fee — Balance", who: "Rob Hitchcock · 6 songs × $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 3000 },
         { item: "Producer’s Fee — Balance", who: "08 Always Always Beautiful · Rob Hitchcock · $500 remaining", when: "Between final edits & mixdown (mid-Feb)", paid: 0, due: 500 },
         { item: "Mixing", who: "Rob Hitchcock · 6 songs × $350", when: "Mixdown (wk of Feb 22, proposed)", paid: 0, due: 2100 },
@@ -738,7 +742,7 @@ That’s what I remember`,
        (Monday–Sunday) around that date is shaded.
        A day with any confirmed milestone is drawn solid; if proposed
        milestones also fall on it, a small checkered corner marks them.
-       except: dates a "week" milestone does not mark.
+       except: dates a milestone does not mark.
        blackouts: dates Rob is unavailable, drawn blacked out.
      Leave calendar out to hide the section.
      --------------------------------------------------------------------------- */
@@ -751,9 +755,10 @@ That’s what I remember`,
     milestones: [
       { kind: "booked", status: "confirmed", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4 (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross" },
       { kind: "range", status: "confirmed", from: "2027-01-05", to: "2027-01-14", when: "Jan 5–14", what: "Nick Matzke tracking bass, acoustic & electric guitars (remote)" },
-      { kind: "week", status: "proposed", weeks: ["2027-01-04", "2027-01-11", "2027-01-18"], except: ["2027-01-04", "2027-01-07", "2027-01-18", "2027-01-19"], when: "Weeks of Jan 4, Jan 11 & Jan 18", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal; avoid Thu Jan 7, Wed Jan 13, Mon Jan 18 & Tue Jan 19)" },
-      { kind: "range", status: "proposed", from: "2027-01-17", to: "2027-01-25", when: "Jan 17–25", what: "Keys & sampling — Rob Hitchcock (remote)" },
-      { kind: "week", status: "proposed", weeks: ["2027-02-08"], when: "Week of Feb 8 (2nd week of Feb)", what: "Hendyamps Studio 6-hr session (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits (same week)" },
+      { kind: "range", status: "proposed", from: "2027-01-05", to: "2027-01-12", except: ["2027-01-07"], when: "Jan 5–12", what: "Vocal sessions at Stormy Cooper Media (2 full days, or 1 full + 2 half days — 4 sessions total, 2 per vocalist: Tanner Bishop & James O’Neal; avoid Thu Jan 7, Stormy Cooper Media unavailable; Sun Jan 10 is PM only, Rob half day; last usable day is Tue Jan 12). Any sessions not done before Jan 14 move to the week of Feb 8 or Feb 15, at Stormy Cooper Media." },
+      { kind: "week", status: "proposed", weeks: ["2027-02-08", "2027-02-15"], when: "Weeks of Feb 8 & Feb 15", what: "Vocal sessions not done before Jan 14 — at Stormy Cooper Media (Tanner Bishop & James O’Neal)" },
+      { kind: "week", status: "proposed", weeks: ["2027-02-08", "2027-02-15"], when: "Weeks of Feb 8 & Feb 15", what: "Keys & sampling — Rob Hitchcock (remote)" },
+      { kind: "week", status: "proposed", weeks: ["2027-02-08", "2027-02-15"], when: "Weeks of Feb 8 & Feb 15", what: "Hendyamps Studio 6-hr session in Richmond (Nick Matzke solos & re-amping + Tom Houck piano on My Southern Star) + Final edits in Richmond" },
       { kind: "week", status: "proposed", weeks: ["2027-02-22"], when: "Week of Feb 22 (Last week of Feb)", what: "Mixing begins — Rob Hitchcock" }
     ],
     /* Dates Rob is unavailable. They are drawn blacked out, ahead of any
