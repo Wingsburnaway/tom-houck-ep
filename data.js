@@ -80,6 +80,10 @@ window.TOM_HOUCK_EP = {
   updates: [
     {
       date: "Jan 2, 2027",
+      text: "James O'Neal's $200 for background vocals on My God is Bigger is now on the budget (Jan 14 at Stormy Cooper). New totals: $3,500 paid, $18,210 still due, $21,710 total."
+    },
+    {
+      date: "Jan 2, 2027",
       text: "Simone Gundy is confirmed: $400 for co-lead vocal on Always Always Beautiful and $200 for background vocals on My God is Bigger ($600 total). Simone and James track these on Thu, Jan 14 at Stormy Cooper Media during James’s 10 AM–2 PM session; Tanner Bishop follows 2–6 PM. Mon, Jan 11 is a proposed half day at Stormy Cooper, pending confirmation, for Tanner to track the lead on My God is Bigger plus one more track."
     },
     {
@@ -741,9 +745,9 @@ That’s what I remember`,
         { item: "Mixing", who: "Rob Hitchcock · 7 songs × $350", when: "Feb 15–28, 2027 (proposed, Nashville)", paid: 0, due: 2450 },
         { item: "Dolby Atmos Mix", who: "Nick Matzke · 7 songs × $150", when: "Post-mix / mastering", paid: 0, due: 1050 },
         { item: "Mastering", who: "Chris Henderson · 7 songs × $50", when: "Final delivery", paid: 0, due: 350 },
-        { item: "Background Vocals — My God is Bigger", who: "James O’Neal · quote awaiting Tom’s approval (not included in totals)", when: "TBD", paid: null, due: "$200 (quote)" }
+        { item: "Background Vocals — James O’Neal", who: "03 My God is Bigger · James O’Neal", when: "Jan 14 at Stormy Cooper", paid: 0, due: 200 }
       ],
-      total: { label: "Confirmed 7-Song Total", paid: 3500, due: 18010, total: 21510 }
+      total: { label: "Confirmed 7-Song Total", paid: 3500, due: 18210, total: 21710 }
     },
     cut: [
         { item: "07 I Wonder What You’re Thinking", who: "Cut (Dec 28) — no deposit received", when: "—", paid: 0, due: 0 }
@@ -783,7 +787,7 @@ That’s what I remember`,
       { kind: "booked", status: "confirmed", from: "2027-01-04", to: "2027-01-04", when: "Mon, Jan 4, 10 AM–6 PM (Booked)", what: "Drums at Stormy Cooper Media — Darius Ross. Click/guide tracks sent to Darius and the Stormy Cooper engineer." },
       { kind: "range", status: "confirmed", from: "2027-01-05", to: "2027-01-14", when: "Jan 5–14", what: "Nick Matzke tracking bass, acoustic & electric guitars (remote)" },
       { kind: "range", status: "proposed", from: "2027-01-11", to: "2027-01-11", when: "Mon, Jan 11 (half day, pending confirmation)", what: "Tanner Bishop vocal session 2 — half day at Stormy Cooper Media, pending confirmation, to track the lead on My God is Bigger plus one more track." },
-      { kind: "booked", status: "confirmed", from: "2027-01-14", to: "2027-01-14", when: "Thu, Jan 14, 10 AM–6 PM (Booked)", what: "Vocals at Stormy Cooper Media — James O’Neal 10 AM–2 PM, with Simone Gundy tracking alongside James on her co-lead for Always Always Beautiful and her background vocals for My God is Bigger; Tanner Bishop 2–6 PM. James’s second session is in February, date TBD." },
+      { kind: "booked", status: "confirmed", from: "2027-01-14", to: "2027-01-14", when: "Thu, Jan 14, 10 AM–6 PM (Booked)", what: "Vocals at Stormy Cooper Media — James O’Neal 10 AM–2 PM, with Simone Gundy tracking alongside James on her co-lead for Always Always Beautiful and her background vocals for My God is Bigger; Tanner Bishop 2–6 PM. James also tracks background vocals on My God is Bigger. James’s second session is in February, date TBD." },
       { kind: "range", status: "proposed", from: "2027-01-01", to: "2027-01-15", when: "Jan 1–15 (first half of January)", what: "Orchestration — Dave Hitchcock (remote)" },
       { kind: "range", status: "proposed", from: "2027-01-16", to: "2027-01-31", when: "Jan 16–31 (second half of January)", what: "Revisions to drums/guitars/orchestration/vocals as needed" },
       { kind: "range", status: "proposed", from: "2027-01-17", to: "2027-01-25", when: "Jan 17–25", what: "Keys & sampling — Rob Hitchcock (remote; can be done on blackout days)" },
